@@ -2,7 +2,7 @@
 
 Phase 1 website: a public site, free tools, a waiting list and a private owner dashboard. It tests whether hospitality groups want independent deposit reconciliation software for the UK Deposit Return Scheme (DRS). The subscription platform itself is **not** built here.
 
-**Status: private staging. Not launched.** Production builds are blocked until the launch items in [docs/launch-checklist.md](docs/launch-checklist.md) are done.
+**Status: built and tested locally. Not yet deployed or launched.** Production builds are blocked until the launch items in [docs/launch-checklist.md](docs/launch-checklist.md) are done.
 
 ## Run it
 

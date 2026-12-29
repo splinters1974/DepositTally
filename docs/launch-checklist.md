@@ -9,7 +9,7 @@
 - [ ] Have the privacy notice and terms reviewed
 - [ ] Confirm outside business interests are allowed under your employment contract
 - [ ] In Netlify, set `ADMIN_PASSWORD` (14 characters or more, mark it as secret)
-- [ ] Link the GitHub repository to the Netlify project
+- [ ] Link the GitHub repository to the Netlify project: Project configuration > Build & deploy > Link repository, choose `splinters1974/deposittally`, production branch `main`. Then open a pull request from `phase-1` to `main` to get a free private preview. Don't merge it until launch
 
 ## Should do
 

@@ -2,7 +2,7 @@
 
 ## 0.1.0 - 29 December 2026
 
-First private staging version.
+First complete version. Tested locally, not yet deployed.
 
 - 26 public pages: homepage, product, sector, pricing, legal, FAQ and six guides
 - Exposure calculator, return calculator, readiness checker and Excel reconciliation template

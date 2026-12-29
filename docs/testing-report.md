@@ -27,6 +27,7 @@ Tested locally against the built site, using the real functions and a local copy
 
 ## Not tested yet
 
+- **Anything on Netlify itself.** The build environment couldn't reach Netlify's upload service, so nothing has been deployed. Repeat the form and dashboard checks on the first preview
 - Signing in to the hosted dashboard (needs the owner's password)
 - Real email delivery and real GA4 data
 - Rate limits on Netlify itself
