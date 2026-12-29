@@ -16,6 +16,7 @@ await t('links, images, headings and metadata on every page', async () => {
     if ((h.match(/<h1/g) || []).length !== 1 && !/thank-you|admin/.test(f)) bad.push(f + ' h1 count'); if (titles.has(title)) bad.push(f + ' duplicate title'); titles.set(title, f);
     if (!f.includes('admin')) { if (!d || descs.has(d)) bad.push(f + ' description'); descs.set(d, f); if (d.length > 175) bad.push(`${f} description ${d.length}`); if (!/rel="canonical"/.test(h) || !/og:image"/.test(h)) bad.push(f + ' metadata'); }
     const text = h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' '); for (const w of ['—', 'lorem', 'delve', 'leverage', 'robust', 'seamless', 'game-chang', 'unlock', 'dive into', 'worth noting', 'TODO', 'undefined']) if (text.toLowerCase().includes(w.toLowerCase()) || /\bNaN\b/.test(text)) bad.push(`${f} contains "${w}"`);
+    if (/href="\/[^":]*\/\//.test(h)) bad.push(f + ' double slash in a link');
     for (const m of h.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) { if (m[1].startsWith('/api/')) continue; const target = root + 'dist' + m[1] + (m[1].endsWith('/') ? 'index.html' : ''); await readFile(target).catch(() => bad.push(`${f} -> ${m[1]}`)); }
     for (const m of h.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
   }
