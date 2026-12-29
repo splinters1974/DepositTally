@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { SECTORS, YESNO, BUDGETS, INVOICES } from '../data/options.mjs';
+---
+<Base title="Join the waiting list" description="Register for early access to DepositTally, independent deposit reconciliation software for hospitality groups. Free, with no commitment.">
+  <Head title="Join the waiting list" lead="Tell us about your business and we'll contact you about early access. It takes about two minutes, it's free, and you're not committing to anything." />
+  <section class="band"><div class="wrap"><form data-form="waitlist" method="post" action="/api/submit" novalidate style="max-width:760px">
+    <div class="form-error" data-summary hidden role="alert" tabindex="-1"></div>
+    <h2>About you</h2>
+    <div class="pair"><div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" maxlength="60" required /><p class="err"></p></div><div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" maxlength="60" required /><p class="err"></p></div></div>
+    <div class="field"><label for="email">Business email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required /><p class="err"></p></div>
+    <div class="field"><label for="jobTitle">Job title (optional)</label><input id="jobTitle" name="jobTitle" autocomplete="organization-title" maxlength="100" /><p class="err"></p></div>
+    <h2 style="margin-top:44px">About the business</h2>
+    <div class="field"><label for="company">Company name</label><input id="company" name="company" autocomplete="organization" maxlength="120" required /><p class="err"></p></div>
+    <div class="pair"><div class="field"><label for="sector">Industry sector</label><select id="sector" name="sector" required><option value="">Choose one</option>{SECTORS.map(([v, t]) => <option value={v}>{t}</option>)}</select><p class="err"></p></div><div class="field"><label for="locations">Number of locations</label><input id="locations" name="locations" inputmode="numeric" maxlength="6" required /><p class="err"></p></div></div>
+    <div class="field"><label for="containers">Cans and plastic bottles bought per location, per month (optional)</label><p class="hint" id="c-hint">A rough guess is fine. Leave out glass and draught.</p><input id="containers" name="containers" inputmode="numeric" maxlength="9" aria-describedby="c-hint" /><p class="err"></p></div>
+    <div class="field"><label for="invoices">How do your drinks suppliers send invoices? (optional)</label><p class="hint" id="i-hint">This tells us whether automatic reconciliation would work for you.</p><select id="invoices" name="invoices" aria-describedby="i-hint"><option value="">Choose one</option>{INVOICES.map(([v, t]) => <option value={v}>{t}</option>)}</select><p class="err"></p></div>
+    <div class="field"><label for="challenge">What worries you most about the scheme? (optional)</label><textarea id="challenge" name="challenge" maxlength="1000"></textarea><p class="err"></p></div>
+    <h2 style="margin-top:44px">Would you use it?</h2><p class="hint">These are optional. Honest answers help more than kind ones.</p>
+    <fieldset><legend class="legend">Would you take part in an early-access pilot?</legend><div class="opts-row">{YESNO.map(([v, t]) => <label class="opt"><input type="radio" name="pilot" value={v} /><span>{t}</span></label>)}</div><p class="err"></p></fieldset>
+    <fieldset><legend class="legend">Would you consider paying for software that demonstrably helps find and reconcile deposit shortfalls?</legend><div class="opts-row">{YESNO.map(([v, t]) => <label class="opt"><input type="radio" name="wouldPay" value={v} /><span>{t}</span></label>)}</div><p class="err"></p></fieldset>
+    <fieldset><legend class="legend">What monthly subscription would seem reasonable?</legend><div class="opts-row">{BUDGETS.map(([v, t]) => <label class="opt"><input type="radio" name="budget" value={v} /><span>{t}</span></label>)}</div><p class="err"></p></fieldset>
+    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+    <fieldset><label class="opt"><input type="checkbox" name="consent" value="yes" required /><span>I agree to DepositTally contacting me by email about early access. I can change my mind at any time.</span></label><p class="err"></p></fieldset>
+    <p class="small">We use your details to run the waiting list and understand demand. We don't sell them. The <a href="/privacy/">privacy notice</a> explains more.</p>
+    <button class="btn btn-main" type="submit" data-label="Join the waiting list">Join the waiting list</button>
+    <noscript><p class="form-error" style="margin-top:20px">This form needs JavaScript to send your details securely. Please turn it on and reload the page.</p></noscript>
+  </form></div></section>
+  <script>import '../scripts/form.js';</script>
+</Base>

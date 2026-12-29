@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Concept from '../components/Concept.astro'; import Process from '../components/Process.astro'; import Cta from '../components/Cta.astro'; import Sources from '../components/Sources.astro';
+---
+<Base title="How DepositTally will work" description="How DepositTally plans to match deposits paid, containers returned and money reimbursed across hospitality sites, and what data it will need.">
+  <Head title="Three sets of records, one answer" lead="Your supplier knows what you bought. Your sites know what they sent back. The scheme knows what it paid you. DepositTally will compare all three." />
+  <section class="band"><div class="wrap"><h2>The four stages</h2><Process /></div></section>
+  <section class="band mist"><div class="wrap"><h2>What your finance team would see</h2><p class="lead">This is a concept, drawn to show the idea and get your reaction.</p><Concept full /></div></section>
+  <section class="band"><div class="wrap split"><div><h2>What it needs to work</h2><p>The idea depends on records you can actually get hold of. We'd rather be open about that than find out after we've built it.</p></div><div><ul class="rows">
+    <li><h3>Purchases</h3><p>Eligible containers by product, supplier and site. Suppliers don't have to show the deposit as a separate invoice line, so this may need product data as well as invoices.</p></li>
+    <li><h3>Returns</h3><p>What each site handed over and when. Collections by Exchange for Change need at least six full bags, so returns will come in batches.</p></li>
+    <li><h3>Payments</h3><p>What was reimbursed and which collection it relates to. We don't yet know how much detail venues will receive. Exchange for Change says it will confirm more in 2027.</p></li></ul></div></div></section>
+  <section class="band"><div class="wrap split"><h2>What it won't do</h2><div><p>DepositTally won't collect containers, hold deposit money, register you with the scheme or act as your official return. It won't prove who was at fault for a shortfall either. It will show you where to look and give you the records to ask the question.</p><Sources ids={['hospitality', 'wholesale', 'registration']} /></div></div></section>
+  <Cta />
+</Base>

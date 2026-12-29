@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro';
+---
+<Base title="Contact us" description="Ask DepositTally a question, talk about a partnership, or ask us to update or delete your details.">
+  <Head title="Contact us" lead="Ask a question, talk about working together, or ask us to delete your details. A person reads every message." />
+  <section class="band"><div class="wrap"><form data-form="contact" method="post" action="/api/submit" novalidate style="max-width:680px">
+    <div class="form-error" data-summary hidden role="alert" tabindex="-1"></div>
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required /><p class="err"></p></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required /><p class="err"></p></div><div class="field"><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization" maxlength="120" /><p class="err"></p></div><div class="field"><label for="message">Message</label><textarea id="message" name="message" maxlength="3000" required style="min-height:180px"></textarea><p class="err"></p></div>
+    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+    <p class="small">We'll use your details to reply. See the <a href="/privacy/">privacy notice</a>.</p><button class="btn btn-main" type="submit" data-label="Send message">Send message</button>
+    <noscript><p class="form-error" style="margin-top:20px">This form needs JavaScript. Please turn it on and reload the page.</p></noscript></form>
+    <div data-done hidden tabindex="-1"><h2>Message sent</h2><p>Thanks. We've received it and will reply by email.</p></div></div></section>
+  <script>import '../scripts/form.js';</script>
+</Base>

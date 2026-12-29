@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Plans from '../components/Plans.astro'; import Cta from '../components/Cta.astro';
+---
+<Base title="Indicative pricing" description="Indicative DepositTally subscription prices, from £29 a month for one site to £499 and above for 26 or more. Nothing is on sale yet.">
+  <Head title="What we expect it to cost" lead="A monthly subscription based on how many sites you run. We're sharing prices early because we want to know if they're right." />
+  <section class="band"><div class="wrap"><Plans /></div></section>
+  <section class="band mist"><div class="wrap split"><h2>What we plan to include</h2><div><p>Every plan would cover the same core job: recording deposits paid, tracking returns and reimbursements, and showing what's outstanding by site. Larger plans would add comparison between sites and connections to your existing systems.</p><p>These are plans, not promises. What we build first depends on what founding customers need and what data turns out to be available.</p></div></div></section>
+  <section class="band"><div class="wrap split"><h2>Is it worth it for you?</h2><div><p class="lead">Possibly not, and it's better to know now.</p><p>At £99 a month, a group would need to recover about 5,940 extra containers a year to cover the subscription. If you buy very few cans and plastic bottles, a spreadsheet will do, and <a href="/deposit-reconciliation-template/">ours is free</a>.</p><div class="actions"><a class="btn btn-main" href="/roi-calculator/">Work out the return</a><a class="btn btn-line" href="/join/">Tell us what you'd pay</a></div></div></div></section>
+  <Cta />
+</Base>

@@ -1,0 +1,9 @@
+---
+const { back = 0, way = 0, gap = 0, open = 0, focus = false, label } = Astro.props;
+---
+<div class:list={["bar", { focus }]} role="img" aria-label={label}>
+  {back > 0 && <span class="b-back" style={`flex:${back} 0 0`}></span>}
+  {way > 0 && <span class="b-way" style={`flex:${way} 0 0`}></span>}
+  {gap > 0 && <span class="b-gap" style={`flex:${gap} 0 0`}></span>}
+  {open > 0 && <span class="b-open" style={`flex:${open} 0 0`}></span>}
+</div>

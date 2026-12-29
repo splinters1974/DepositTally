@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Cta from '../components/Cta.astro'; import Sources from '../components/Sources.astro'; import { faqs } from '../data/faqs.mjs';
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Frequently asked questions" description="Straight answers about DepositTally, the Deposit Return Scheme, hospitality deposits, VAT, stock at launch and the waiting list." schema={schema}>
+  <Head title="Frequently asked questions" />
+  <section class="band"><div class="wrap"><div class="article" style="max-width:820px">{faqs.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}<p style="margin-top:32px">Something else? <a href="/contact/">Send us a question</a>.</p><Sources ids={['hospitality', 'wholesale', 'transition', 'vat', 'commons']} /></div></div></section>
+  <Cta />
+</Base>

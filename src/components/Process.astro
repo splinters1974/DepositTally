@@ -1,0 +1,10 @@
+---
+import Bar from './Bar.astro';
+---
+<ol class="steps">
+  <li><div><h3>Record deposits paid</h3><p>Start from supplier invoices: which products, how many containers, which site.</p></div><Bar open={100} label="All deposits paid, none accounted for yet" /></li>
+  <li><div><h3>Monitor returns and reimbursements</h3><p>Log what each site sends back and what the scheme pays you for it.</p></div><Bar back={78} open={22} label="Most deposits reimbursed, the rest not yet accounted for" /></li>
+  <li><div><h3>Reconcile the records</h3><p>Match the three sets of records, and mark payments that are simply on their way.</p></div><Bar back={78} way={14} gap={8} label="Reimbursed, on its way, and a small unexplained remainder" /></li>
+  <li><div><h3>Investigate what's left</h3><p>Now you have a short list, by site and supplier, with the evidence attached.</p></div><Bar focus back={78} way={14} gap={8} label="The unexplained remainder is what needs investigating" /></li>
+</ol>
+<p class="small muted">The proportions are for illustration only.</p>

@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import font from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+import { site, operator, operatorConfirmed } from '../data/site.mjs';
+const { title, description, path = Astro.url.pathname, noindex = false, schema = [], type = 'website' } = Astro.props;
+const fullTitle = title.includes('DepositTally') ? title : `${title} | DepositTally`;
+const canonical = site.url + path;
+const image = `${site.url}/og-image.png`;
+const nav = [['/how-it-works/', 'How it works'], ['/hospitality/', 'Hospitality'], ['/deposit-exposure-calculator/', 'Calculator'], ['/drs-readiness-checker/', 'Readiness checker'], ['/pricing/', 'Pricing'], ['/guides/', 'Guides']];
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', logo: `${site.url}/icon-512.png`, slogan: site.strapline };
+const graph = path === '/' ? [org, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', inLanguage: 'en-GB' }, ...schema] : schema;
+const crumbs = path !== '/' && !noindex ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, ...(path.startsWith('/guides/') && path !== '/guides/' ? [{ '@type': 'ListItem', position: 2, name: 'Guides', item: site.url + '/guides/' }] : []), { '@type': 'ListItem', position: path.startsWith('/guides/') && path !== '/guides/' ? 3 : 2, name: title, item: canonical }] } : null;
+const blocked = noindex || !site.live;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title><meta name="description" content={description} />
+  {blocked ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+  <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+  <noscript><style is:inline>.menu-btn{display:none!important}@media (max-width:1020px){.site-head .wrap{flex-wrap:wrap}.site-head nav{display:block!important;position:static!important;width:100%}}</style></noscript>
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content={type} /><meta property="og:site_name" content={site.name} /><meta property="og:locale" content="en_GB" /><meta property="og:title" content={fullTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={image} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={`DepositTally. ${site.strapline}`} /><meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#102D2B" />
+  {[...graph, ...(crumbs ? [crumbs] : [])].map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}
+</head>
+<body data-ga={site.gaId}>
+  <a class="skip" href="#main">Skip to content</a>
+  {!site.live && <aside class="preview-note" aria-label="Site status"><div class="wrap">Private preview. This site hasn't launched, and pages are hidden from search engines.</div></aside>}
+  <header class="site-head dark"><div class="wrap">
+    <a class="logo" href="/" aria-label="DepositTally home"><Logo onDark /></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul>{nav.map(([h, t]) => <li><a href={h} aria-current={path === h ? 'page' : undefined}>{t}</a></li>)}</ul><a class="btn btn-main" href="/join/">Join the waiting list</a></nav>
+  </div></header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="site-foot dark"><div class="wrap">
+    <div class="foot-grid">
+      <div><Logo onDark /><p class="muted" style="margin-top:18px;max-width:38ch">Independent deposit reconciliation software for hospitality groups. In development, with early access planned for founding customers.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/founding-customers/">Founding customers</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      <div><h2>Who it's for</h2><ul><li><a href="/hotels/">Hotels</a></li><li><a href="/pubs-and-restaurants/">Pubs and restaurants</a></li><li><a href="/leisure-and-entertainment/">Leisure and entertainment</a></li><li><a href="/wholesalers/">Wholesalers</a></li></ul></div>
+      <div><h2>Free tools</h2><ul><li><a href="/deposit-exposure-calculator/">Exposure calculator</a></li><li><a href="/roi-calculator/">Return calculator</a></li><li><a href="/drs-readiness-checker/">Readiness checker</a></li><li><a href="/deposit-reconciliation-template/">Excel template</a></li><li><a href="/deposit-return-scheme-explained/">The scheme explained</a></li></ul></div>
+    </div>
+    <div class="foot-legal small muted"><p>DepositTally is independent. It is not the scheme operator, does not collect containers and will not hold deposit money. The official scheme operator is <a href="https://exchangeforchange.co.uk/" rel="noopener">Exchange for Change</a>.</p>
+      <p>{operatorConfirmed ? `DepositTally is operated by ${operator.legalName}, ${operator.address}.` : ''} <a href="/privacy/">Privacy notice</a>, <a href="/terms/">terms of use</a>{site.gaId && <Fragment>, <button class="link-btn" type="button" data-cookie-settings>cookie settings</button></Fragment>}</p></div>
+  </div></footer>
+  {site.gaId && <div class="consent" role="region" aria-label="Cookie choice" hidden><p>Can we use Google Analytics cookies to see which pages are useful? We never send it your name, email or company.</p><div class="actions"><button type="button" class="btn btn-line" data-consent="no">No thanks</button><button type="button" class="btn btn-line" data-consent="yes">Allow analytics</button></div></div>}
+  <script>import '../scripts/site.js';</script>
+</body></html>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro'; import Concept from '../components/Concept.astro'; import Bar from '../components/Bar.astro'; import Plans from '../components/Plans.astro'; import Cta from '../components/Cta.astro'; import Process from '../components/Process.astro';
+import { faqs } from '../data/faqs.mjs'; import { exposure, EXPOSURE_DEFAULTS as D, money, count } from '../lib/calc.mjs'; import { site } from '../data/site.mjs';
+const e = exposure(D);
+---
+<Base title="DepositTally: deposit reconciliation for hospitality groups" description="The Deposit Return Scheme starts in October 2027. DepositTally is developing software to track deposits and reconcile reimbursements across your sites.">
+  <section class="hero dark"><div class="wrap"><div class="hero-text"><h1>{site.strapline.split(". ")[0]}.<br />{site.strapline.split(". ")[1]}</h1>
+    <p class="lead">From October 2027 you'll pay a 20p deposit on every eligible can and plastic bottle you buy. DepositTally is developing independent software to help hospitality groups track those deposits, reconcile what comes back and find what doesn't.</p>
+    <div class="actions"><a class="btn btn-main" href="/join/">Join the waiting list</a><a class="btn btn-line" href="/deposit-exposure-calculator/">Calculate your exposure</a></div>
+    <p class="small muted" style="margin-top:20px">In development. We're inviting founding customers now.</p></div></div>
+    <div class="hero-foot"><div class="wrap"><Concept /></div></div>
+  </section>
+  <section class="band"><div class="wrap split"><div><h2>20p might not sound like much. Until you multiply it across your business.</h2><p>Deposits aren't a cost if you get them back. But you pay them up front, and the money returns later, by another route, from someone other than your supplier. Without a check, a shortfall looks just like a late payment.</p><p><a href="/deposit-exposure-calculator/">Try it with your own numbers</a></p></div>
+    <div><dl class="sum"><div><dt>Business locations</dt><dd>{D.locations}</dd></div><div><dt>Eligible containers per location, per month</dt><dd>{count(D.containers)}</dd></div><div><dt>Deposits paid in a year</dt><dd>{money(e.annualDeposits)}</dd></div><div><dt>Assumed share not recovered</dt><dd>{D.unrecovered}%</dd></div><div class="total"><dt>Potential unrecovered deposits in a year</dt><dd>{money(e.annualUnrecovered)}</dd></div></dl>
+    <Bar back={90} gap={10} label="Illustration: 90% recovered, 10% not recovered" /><p class="small muted" style="margin-top:16px">Illustrative. This is a high-volume group that carries every deposit itself, and the 10% is an assumption, not a forecast or an industry average. Glass and draught aren't included because they carry no deposit.</p></div></div></section>
+  <section class="band mist"><div class="wrap"><h2>From one large number to a short list of questions</h2><p class="lead">Reconciliation is mostly sorting. Take what you paid, account for what's back and what's on its way, and look into the rest.</p><Process /></div></section>
+  <section class="band"><div class="wrap split"><h2>Built for the person who signs off the numbers</h2><div><ul class="rows">
+    <li><h3>See the whole position</h3><p>Deposits paid, reimbursed and outstanding, across every site.</p></li>
+    <li><h3>Separate late from lost</h3><p>Money that's on its way shouldn't be treated like money that's missing.</p></li>
+    <li><h3>Compare sites fairly</h3><p>Find the venue where containers go missing, not just the one that buys the most.</p></li>
+    <li><h3>Spend less time on spreadsheets</h3><p>One method and one set of records, instead of a different file from each manager.</p></li>
+    <li><h3>Have the evidence to query a payment</h3><p>Purchases, collections and payments side by side when you need to raise a discrepancy.</p></li></ul></div></div></section>
+  <section class="band mist"><div class="wrap"><h2>Indicative pricing</h2><Plans /><p style="margin-top:20px"><a href="/roi-calculator/">Check whether it would pay for itself</a></p></div></section>
+  <section class="band"><div class="wrap split"><div><h2>Help decide what gets built</h2></div><div><p class="lead">We're looking for hospitality groups, ideally with 5 to 50 sites, to tell us how deposits will really move through their business.</p><p>Founding customers will get early access to the pilot and a direct say in what we build first. You won't pay or commit to anything by registering.</p><div class="actions"><a class="btn btn-main" href="/founding-customers/">See how the programme works</a></div></div></div></section>
+  <section class="band"><div class="wrap split"><div><h2>Common questions</h2><p><a href="/faqs/">Read all the FAQs</a></p></div><div>{faqs.filter((f) => f.home).map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}</div></div></section>
+  <Cta />
+</Base>

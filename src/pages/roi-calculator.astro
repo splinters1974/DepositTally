@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Num from '../components/Num.astro'; import { ROI_DEFAULTS as D, roi, money, pct } from '../lib/calc.mjs'; const r = roi(D);
+---
+<Base title="Deposit reconciliation return calculator" description="Work out whether deposit reconciliation software would pay for itself, using your own deposit spend and assumptions.">
+  <Head title="Would it pay for itself?" lead="Test the case before you believe it. Every figure here is your assumption, because DepositTally hasn't been built and has no track record yet." />
+  <section class="band"><div class="wrap calc">
+    <form data-calc="roi" novalidate aria-label="Return on investment calculator">
+      <Num id="deposits" label="Deposits you bear in a year" hint="The exposure calculator can work this out." value={D.deposits} unit="£" mode="decimal" />
+      <Num id="unrecovered" label="Share currently not recovered" value={D.unrecovered} unit="%" after mode="decimal" />
+      <Num id="improvement" label="Improvement you think better tracking could make" hint="In percentage points of all deposits. Going from 10% unrecovered to 8% is an improvement of 2." value={D.improvement} unit="%" after mode="decimal" />
+      <Num id="monthly" label="Monthly subscription" hint="Indicative plans: £29, £99, £249, or from £499." value={D.monthly} unit="£" mode="decimal" />
+      <button class="btn btn-line" type="reset">Reset to the example</button>
+    </form>
+    <div class="out"><h2 style="font-size:1.25rem">Your illustration</h2><p data-status hidden role="status">Fix the highlighted answers to see your results.</p>
+      <div data-results><dl class="sum" aria-live="polite"><div><dt>Potential extra deposits recovered</dt><dd data-out="additional">{money(r.additional)}</dd></div><div><dt>Subscription for a year</dt><dd data-out="annualCost">{money(r.annualCost)}</dd></div><div><dt>Return on what you spend</dt><dd data-out="returnPct">{pct(r.returnPct, 0)}</dd></div><div><dt>Recovery needed to break even</dt><dd data-out="breakEven" style="white-space:normal">{money(r.breakEvenAmount)} ({pct(r.breakEvenPoints, 2)} of deposits)</dd></div><div class="total"><dt>Illustrative net benefit in a year</dt><dd data-out="net">{money(r.net)}</dd></div></dl><p data-verdict role="status">On these numbers it would cover its cost, if the improvement you assumed really happened.</p><p class="small muted">Break-even is the same as <span data-out="containers">14,940</span> containers at 20p.</p>
+      <div class="actions"><a class="btn btn-main" href="/join/">Join the waiting list</a></div></div></div>
+  </div></section>
+  <section class="band mist"><div class="wrap split"><h2>Read this before you use it in a business case</h2><div><p>The improvement is hypothetical. We have no customer results to base it on. Software can find a missing payment, but it can't bring back a bottle that went home with a guest.</p><p>It also leaves out staff time saved, set-up effort and VAT. If the numbers only work with an optimistic improvement, they don't work.</p></div></div></section>
+  <script>import '../scripts/calculator.js';</script>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Cta from '../components/Cta.astro'; import Sources from '../components/Sources.astro';
+---
+<Base title="Deposit Return Scheme for hospitality" description="How the 20p deposit affects hospitality businesses: when to charge it, when you carry it, how to get it back, and what multi-site groups should decide first.">
+  <Head title="You'll pay the deposit first. Getting it back is up to you." lead="From 1 October 2027, hospitality businesses pay 20p to their supplier on every eligible drinks container. What happens next depends on how you serve the drink." />
+  <section class="band"><div class="wrap"><h2>Who carries the 20p?</h2><div class="scroll" tabindex="0" role="region" aria-label="Who carries the deposit"><table style="min-width:640px"><thead><tr><th scope="col">What happens</th><th scope="col">Charge the customer?</th><th scope="col">How the money comes back</th></tr></thead><tbody>
+    <tr><th scope="row">Poured into a glass, container kept</th><td>No, you must not</td><td>Return the empty container</td></tr>
+    <tr><th scope="row">Served in the container, drunk on site</th><td>Your choice. Scotland is subject to parliamentary approval</td><td>From the customer if you charge, or by returning the empty if you keep it</td></tr>
+    <tr><th scope="row">Taken away</th><td>Yes, shown separately</td><td>From the customer at the till</td></tr>
+    <tr><th scope="row">Given away free</th><td>Usually nobody to charge</td><td>Only by returning the empty container</td></tr></tbody></table></div></div></section>
+  <section class="band mist"><div class="wrap split"><h2>Three ways to lose a deposit you've already paid</h2><ul class="rows"><li><h3>The container leaves</h3><p>A guest walks out with the bottle, or it goes into general waste.</p></li><li><h3>The container is rejected</h3><p>It must be uncrushed with a readable barcode. Industry guidance warns that contaminated containers may be refused.</p></li><li><h3>Nobody checks the payment</h3><p>The container went back, but the money didn't arrive, or was less than it should have been. This is the one DepositTally is being designed for.</p></li></ul></div></section>
+  <section class="band"><div class="wrap split"><h2>Find your part of the industry</h2><ul class="rows"><li><h3><a href="/hotels/">Hotels</a></h3><p>Minibars, room water, conferences and bars.</p></li><li><h3><a href="/pubs-and-restaurants/">Pubs and restaurants</a></h3><p>Poured, served and takeaway drinks across a group.</p></li><li><h3><a href="/leisure-and-entertainment/">Leisure and entertainment</a></h3><p>Peak days, concessions and events.</p></li></ul></div></section>
+  <section class="band"><div class="wrap"><div class="article"><Sources ids={['hospitality', 'hospitalityPage', 'ukh', 'gov']} /></div></div></section>
+  <Cta />
+</Base>

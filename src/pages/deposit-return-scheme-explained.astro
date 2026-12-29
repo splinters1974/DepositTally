@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Cta from '../components/Cta.astro'; import Sources from '../components/Sources.astro'; import { site } from '../data/site.mjs';
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The UK Deposit Return Scheme explained for businesses', dateModified: site.reviewedISO, datePublished: site.reviewedISO, inLanguage: 'en-GB', author: { '@type': 'Organization', name: 'DepositTally' }, publisher: { '@type': 'Organization', name: 'DepositTally' }, mainEntityOfPage: site.url + '/deposit-return-scheme-explained/' }];
+---
+<Base title="UK Deposit Return Scheme explained for businesses" description="What the UK Deposit Return Scheme is, which containers count, what changes on 1 October 2027, and how the rules differ in Scotland, Wales, England and Northern Ireland." schema={schema} type="article">
+  <Head title="The Deposit Return Scheme, explained for businesses" lead="From 1 October 2027, a 20p refundable deposit applies to most cans and plastic drinks bottles sold in the UK. Here's what that means if you buy, serve or sell them." />
+  <section class="band"><div class="wrap"><div class="article">
+    <h2 style="margin-top:0">The basics</h2>
+    <table><tbody><tr><th scope="row">Start date</th><td>1 October 2027</td></tr><tr><th scope="row">Deposit</th><td>20p for each eligible container</td></tr><tr><th scope="row">Materials</th><td>PET plastic, aluminium and steel</td></tr><tr><th scope="row">Size</th><td>150ml to 3 litres</td></tr><tr><th scope="row">Run by</th><td>Exchange for Change, a not-for-profit</td></tr></tbody></table>
+    <p>HDPE plastic, which is used for milk bottles, isn't included. Neither are kegs, cartons or refillable containers, because the scheme covers single-use containers made from the materials above.</p>
+    <h2>How the money moves</h2>
+    <ol><li>The producer adds the deposit when it sells the drink.</li><li>Each business in the chain pays it to its supplier and charges it to its customer.</li><li>Whoever ends up with the empty container returns it and gets the 20p back.</li></ol>
+    <p>Hospitality is the awkward case. If you pour the drink and keep the can, the chain stops with you. You've paid the deposit, there's nobody to charge, and you have to return the container to recover it.</p>
+    <h2>What changes in each nation</h2>
+    <h3>England and Northern Ireland</h3><p>One set of regulations covers both. If you serve drinks in their container for drinking on site, you can choose whether to charge the deposit. If you don't charge, you need to say so clearly and ask customers to leave the empties.</p>
+    <h3>Scotland</h3><p>The materials and deposit are the same. Two things differ for hospitality. The option to charge customers for on-site drinks is subject to parliamentary approval. And you can't take your containers to a local return point, they have to be collected.</p>
+    <h3>Wales</h3><p>Cans and PET bottles carry the same 20p. Wales also includes glass, but glass carries no deposit and needs no scheme label until 2031. Some Welsh arrangements, including for stock at launch, haven't been published yet.</p>
+    <h2>What happens to stock you already have</h2><p>Provisional guidance for England, Northern Ireland and Scotland says that containers filled before 1 October 2027 are outside the scheme. They can still be sold after launch, with no deposit. Exchange for Change encourages businesses to sell through that stock by April 2028, though it isn't a legal deadline.</p>
+    <div class="callout"><p>In practice you could have two identical-looking cans on a shelf, with only one worth 20p. Check for the scheme logo and new barcode before you count anything as a deposit.</p></div>
+    <h2>Getting containers back</h2><p>Hospitality venues have up to three routes: collection by Exchange for Change, which needs at least six full bags each time; an approved return point, except in Scotland; or a supplier that offers to collect. Containers must be uncrushed, with an undamaged, readable barcode.</p>
+    <h2>VAT</h2><p>HMRC has set out plans for businesses in the supply chain not to account for VAT on the deposit. The scheme administrator would account for VAT on deposits that are never refunded. The change is due in Finance Bill 2026-27, so treat it as planned until the law is passed.</p>
+    <h2>Dates to know</h2>
+    <table><tbody><tr><th scope="row">January 2027</th><td>Phase 2 registration is due to open, including for hospitality and wholesalers</td></tr><tr><th scope="row">1 October 2027</th><td>The scheme starts across the UK</td></tr><tr><th scope="row">April 2028</th><td>When Exchange for Change would like pre-scheme stock to be sold through</td></tr><tr><th scope="row">2031</th><td>Deposits start on glass in Wales</td></tr></tbody></table>
+    <p>Next, see <a href="/hospitality/">what it means for hospitality</a> or take the <a href="/drs-readiness-checker/">readiness check</a>.</p>
+    <Sources ids={['hospitality', 'hospitalityPage', 'transition', 'gov', 'vat', 'registration', 'commons', 'regs', 'walesRegs']} />
+  </div></div></section>
+  <Cta />
+</Base>

@@ -1,0 +1,6 @@
+---
+const { id, label, hint, value, unit, after = false, mode = 'numeric' } = Astro.props;
+---
+<div class="field"><label for={id}>{label}</label>{hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
+{unit ? <div class:list={['unit', { after }]}><span aria-hidden="true">{unit}</span><input id={id} name={id} inputmode={mode} autocomplete="off" value={value} aria-describedby={`${hint ? id + '-hint ' : ''}${id}-err`} /></div> : <input id={id} name={id} inputmode={mode} autocomplete="off" value={value} aria-describedby={`${hint ? id + '-hint ' : ''}${id}-err`} />}
+<p class="err" id={`${id}-err`}></p></div>

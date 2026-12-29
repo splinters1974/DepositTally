@@ -1,0 +1,5 @@
+---
+import { sources, site } from '../data/site.mjs';
+const { ids = [] } = Astro.props;
+---
+<aside class="sources" aria-label="Sources"><h2>Sources</h2><ul>{ids.map((i) => <li><a href={sources[i].url} rel="noopener">{sources[i].title}</a>, {sources[i].by}</li>)}</ul><p class="muted">Checked on <time datetime={site.reviewedISO}>{site.reviewed}</time>. Scheme rules are still being finalised, so check the official source before you act. This is general information, not legal, tax or accounting advice.</p></aside>

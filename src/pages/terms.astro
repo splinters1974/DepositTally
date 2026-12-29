@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { operator, operatorConfirmed, site } from '../data/site.mjs';
+---
+<Base title="Terms of use" description="The terms for using the DepositTally website, calculators, template and guides.">
+  <Head title="Terms of use" lead="The short version: use the tools freely, check the results, and don't rely on us for legal or tax advice." />
+  <section class="band"><div class="wrap"><div class="article">{!operatorConfirmed && <div class="callout"><p><b>Draft for review.</b> The legal operator needs to be confirmed, and these terms checked, before launch.</p></div>}
+    <h2 style="margin-top:0">Who runs this site</h2><p>{operatorConfirmed ? `DepositTally is operated by ${operator.legalName}, ${operator.address}.` : "The operator's name and address will appear here before launch."} We are independent of the official scheme operator, the UK government and the devolved governments.</p>
+    <h2>The product isn't on sale</h2><p>DepositTally is in development. Dashboards shown here are concepts with invented figures. Prices and features are indicative and may change. Joining the waiting list isn't an order, and it doesn't commit you or us to anything.</p>
+    <h2>Calculators, template and guides</h2><p>They're for general information. Results depend on the figures and assumptions you enter, and they aren't forecasts. The readiness checker isn't legal certification. Scheme rules are still changing, so check the official guidance and take advice before making decisions.</p><p>You can use and adapt the Excel template inside your own business. Please don't resell it.</p>
+    <h2>Fair use</h2><p>Don't try to break into the site, overload it, or send false or unlawful information through the forms.</p>
+    <h2>Our responsibility to you</h2><p>We take care over this site, but we can't promise that it's always available or free of mistakes. As far as the law allows, we aren't responsible for losses that come from relying on it. Nothing here limits liability that can't be limited by law, such as for fraud, or for death or injury caused by negligence.</p>
+    <h2>Law</h2><p>The law of England and Wales applies to these terms.</p><p class="muted small">Last updated {site.reviewed}.</p></div></div></section>
+</Base>

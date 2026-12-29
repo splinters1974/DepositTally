@@ -1,0 +1,14 @@
+---
+import '../../styles/global.css'; import '../../styles/admin.css'; import Logo from '../../components/Logo.astro';
+---
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Owner dashboard | DepositTally</title><meta name="robots" content="noindex, nofollow" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /></head>
+<body class="admin"><header class="site-head dark"><div class="wrap"><a class="logo" href="/" aria-label="DepositTally home"><Logo onDark /></a><button class="btn btn-line" type="button" data-signout hidden>Sign out</button></div></header>
+<main class="wrap band" style="padding-top:40px">
+  <section data-login style="max-width:420px"><h1 style="font-size:2rem">Owner dashboard</h1><form novalidate><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required /><p class="err" role="alert"></p></div><button class="btn btn-main" type="submit">Sign in</button></form></section>
+  <section data-app hidden><div class="bar-top"><h1 style="font-size:2rem;margin:0">Demand so far</h1><div class="actions" style="margin:0"><button class="btn btn-line" type="button" data-refresh>Refresh</button><a class="btn btn-line" href="/api/admin/leads.csv" data-csv>Download CSV</a></div></div>
+    <p class="muted" data-env></p><div data-empty hidden class="empty"><h2>No registrations yet</h2><p>When someone joins the waiting list, they'll appear here with their answers and where they came from. Every figure on this page comes from real registrations.</p><p><a href="/join/">Open the waiting list form</a></p></div>
+    <div data-body hidden><dl class="stats" data-stats></dl><h2 class="vh">Breakdown</h2><div class="charts" data-charts></div>
+      <h2>Leads</h2><div class="filters"><div><label for="search">Search</label><input id="search" type="search" placeholder="Name, company, email or note" /></div><div><label for="f-status">Status</label><select id="f-status"></select></div><div><label for="f-sector">Sector</label><select id="f-sector"></select></div><div><label for="f-size">Size</label><select id="f-size"></select></div></div><p class="muted small" data-count role="status"></p><div data-leads></div></div>
+    <div data-messages-wrap hidden><h2 style="margin-top:56px">Messages</h2><div data-messages></div></div></section>
+  <p class="toast" role="status" hidden></p>
+</main><script>import '../../scripts/admin.js';</script></body></html>
