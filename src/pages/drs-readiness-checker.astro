@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Photo from '../components/Photo.astro'; import Head from '../components/Head.astro'; import Sources from '../components/Sources.astro'; import { questions } from '../lib/readiness.mjs';
+---
+<Base dock={false} title="DRS readiness checker for hospitality" description="Ten quick questions about sites, suppliers, tills and collections. Get a list of actions to prepare for the Deposit Return Scheme, with notes for each UK nation.">
+  <Head plain title="Are you ready for October 2027?" lead="Ten questions, about three minutes. You'll get a list of what to do first. We don't store your answers or ask for your email." />
+  <section class="band"><div class="wrap form-side"><div>
+    <form id="check" novalidate>{questions.map((q, i) => <fieldset data-q={q.id}><legend class="legend">{i + 1}. {q.q}</legend>{q.hint && <p class="hint">{q.hint}</p>}{q.options.map(([v, t]) => <label class="opt"><input type={q.multi ? 'checkbox' : 'radio'} name={q.id} value={v} /><span>{t}</span></label>)}<p class="err" id={`${q.id}-err`}></p></fieldset>)}
+      <button class="btn btn-main" type="submit">Show my actions</button></form>
+    <noscript><p>The checker needs JavaScript. The <a href="/guides/finance-directors-drs-checklist/">finance director's checklist</a> covers the same ground.</p></noscript>
+    <div id="result" hidden tabindex="-1"><h2 data-head></h2><p class="lead" data-count></p><ul class="ready-list" data-areas></ul><h2 style="margin-top:48px">What to do, in order</h2><ol class="rows" style="list-style:none" data-actions></ol><div data-notes></div><p class="small muted" style="margin-top:28px">This summary is general guidance based on your answers. It isn't legal advice, certification or proof that you comply with the scheme.</p><div class="actions"><a class="btn btn-main" href="/join/">Reserve my early bird price</a><button class="btn btn-line" type="button" data-print>Print or save as PDF</button><button class="btn btn-line" type="button" data-again>Change my answers</button></div></div>
+    <Sources ids={['hospitality', 'hospitalityPage', 'wholesale', 'registration']} />
+  </div><aside><Photo name="stockroom" alt="A manager and a colleague checking drinks in a hotel stockroom" sizes="34vw" pos="30% 20%" /><h2 style="font-size:1.4rem">Worth having to hand</h2><p>A rough idea of how many cans and plastic bottles a typical site buys in a month, and whether your suppliers have mentioned deposits yet. If you don't know, choose that option and we'll tell you how to find out.</p></aside></div></section>
+  <script>import '../scripts/readiness.js';</script>
+</Base>

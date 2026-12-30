@@ -1,0 +1,12 @@
+---
+import { TIERS, TERMS, early, LARGE, perSite, extraEarly } from '../lib/pricing.mjs';
+const start = '12';
+---
+<div class="offer" data-offer>
+  <fieldset><legend class="legend">How long do you want to subscribe for?</legend><div class="terms">{TERMS.map((t) => <label class="opt"><input type="radio" name="offer-term" value={t.id} checked={t.id === start} /><span>{t.short}</span></label>)}</div></fieldset>
+  <ul class="menu">{TIERS.map((p) => <li data-tier={p.id}><div class="line"><h3>{p.name}</h3><i></i><span class="now"><span class="vh">Early bird price </span><b data-early>£{early(p.live[start])}</b> <small>a month</small></span></div><div class="under"><p>{p.sites}. {p.extra ? <>Covers {p.included} sites, then <span data-extra>{perSite(extraEarly(p.extra[start]))}</span> for each extra one.</> : p.fit}</p><p class="then"><span data-live>£{p.live[start]}</span> when we go live{p.extra && <>, plus <span data-extra-live>{perSite(p.extra[start])}</span> a site over {p.included}</>}</p></div></li>)}</ul>
+  <p class="saved" data-saved aria-live="polite">Over 12 months, a Business group saves £{(TIERS[1].live[start] - early(TIERS[1].live[start])) * 12} against the live price.</p>
+  <p>{LARGE.name}? <a href="/join/">Register and we'll quote for you</a>. Live prices start from £{LARGE.from} month by month, and the early bird discount applies.</p>
+  <p class="small muted">Prices are per month, before VAT. You pay the early bird price for your first term and the live price after that.</p>
+</div>
+<script>import '../scripts/offer.js';</script>

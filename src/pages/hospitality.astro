@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Venues from '../components/Venues.astro'; import Cta from '../components/Cta.astro'; import Sources from '../components/Sources.astro';
+---
+<Base title="Deposit Return Scheme for hospitality" description="How the 20p deposit affects hospitality businesses: when to charge it, when you carry it, how to get it back, and what multi-site groups should decide first.">
+  <Head photo="stockroom" alt="A manager and a colleague checking drinks in a hotel stockroom" pos="40% 20%" title="What the Deposit Return Scheme means for hospitality" lead="From 1 October 2027 you’ll pay your supplier 20p on every eligible drinks container. Whether you can pass that on, or have to return the empty to get it back, depends on how you serve the drink." />
+  <section class="band"><div class="wrap"><h2>Who carries the 20p?</h2><table class="stack"><thead><tr><th scope="col">What happens</th><th scope="col">Charge the customer?</th><th scope="col">How the money comes back</th></tr></thead><tbody>
+    <tr><th scope="row">Poured into a glass, container kept</th><td data-l="Charge the customer?">No, you must not</td><td data-l="How the money comes back">Return the empty container</td></tr>
+    <tr><th scope="row">Served in the container, drunk on site</th><td data-l="Charge the customer?">Your choice. Scotland is subject to parliamentary approval</td><td data-l="How the money comes back">From the customer if you charge, or by returning the empty if you keep it</td></tr>
+    <tr><th scope="row">Taken away</th><td data-l="Charge the customer?">Yes, shown separately</td><td data-l="How the money comes back">From the customer at the till</td></tr>
+    <tr><th scope="row">Given away free</th><td data-l="Charge the customer?">Usually nobody to charge</td><td data-l="How the money comes back">Only by returning the empty container</td></tr></tbody></table></div></section>
+  <section class="band mist"><div class="wrap split"><h2>How deposits get lost</h2><ul class="rows one"><li><h3>The container leaves</h3><p>A guest walks out with the bottle, or it goes into general waste.</p></li><li><h3>The container is rejected</h3><p>It must be uncrushed with a readable barcode. Industry guidance warns that contaminated containers may be refused.</p></li><li><h3>Nobody checks the payment</h3><p>The container went back, but the money didn’t arrive, or was less than it should have been. DepositTally is built to catch this one.</p></li></ul></div></section>
+  <section class="band"><div class="wrap"><h2 style="margin-bottom:1em">What it looks like in your sector</h2><Venues /></div></section>
+  <section class="band"><div class="wrap"><div class="article"><Sources ids={['hospitality', 'hospitalityPage', 'ukh', 'gov']} /></div></div></section>
+  <Cta />
+</Base>

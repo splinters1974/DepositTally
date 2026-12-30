@@ -1,0 +1,11 @@
+---
+import Photo from './Photo.astro';
+const { skip } = Astro.props;
+const all = [
+  { h: '/hotels/', t: 'Hotels', p: "Bedroom water, minibars, bars and conferences.", i: 'hotel-wide', a: 'A hotel manager with a tablet talking to a colleague at reception', pos: '45% 20%' },
+  { h: '/pubs-and-restaurants/', t: 'Pubs and restaurants', p: 'Poured, table service and takeaway drinks.', i: 'pub', a: 'A pub manager checking cans in a bar fridge', pos: '58% 20%' },
+  { h: '/leisure-and-entertainment/', t: 'Leisure and entertainment', p: 'Event days, concessions and free drinks.', i: 'leisure', a: 'Two staff checking stock at a stadium bar', pos: '40% 40%' },
+  { h: '/wholesalers/', t: 'Wholesalers', p: "Invoices, credit notes and customer queries.", i: 'wholesale', a: 'Two warehouse staff looking at a tablet', pos: '50% 30%' },
+].filter((v) => v.h !== skip);
+---
+<div class="venues">{all.map((v) => <a class="venue" href={v.h}><div><Photo name={v.i} alt={v.a} pos={v.pos} sizes="(min-width: 900px) 55vw, 80vw" /></div><h3>{v.t}</h3><p>{v.p}</p></a>)}</div>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Head from './Head.astro'; import Cta from './Cta.astro'; import Sources from './Sources.astro'; import Photo from './Photo.astro'; import Venues from './Venues.astro';
+import { sectors } from '../data/sectors.mjs'; import { exposure, money, count } from '../lib/calc.mjs';
+const { id } = Astro.props; const s = sectors[id]; const x = s.example && { ...s.example, deposit: 0.2 }; const e = x && exposure(x);
+const calc = x && `/deposit-exposure-calculator/?locations=${x.locations}&containers=${x.containers}&unrecovered=${x.unrecovered}`;
+---
+<Base title={s.title} description={s.desc}>
+  <Head title={s.h1} lead={s.lead} photo={s.photo} alt={s.alt} pos={s.pos}><div class="actions"><a class="btn btn-main" href="/join/">{s.partner ? 'Register your interest' : 'Reserve my early bird price'}</a>{!s.partner && <a class="btn btn-line" href={calc}>Calculate your exposure</a>}</div></Head>
+  <section class="band"><div class="wrap split"><h2>{s.partner ? 'What changes for you' : 'How the deposit works'}</h2><ul class="rows">{s.where.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+  {e && <section class="beside sage"><div class="beside-text"><h2>An example</h2><p>Take {s.exampleNote}. That’s {count(e.annualContainers)} containers and {money(e.annualDeposits)} in deposits a year. If the business carries all of it and {x.unrecovered}% never comes back:</p><dl class="sum"><div class="total"><dt class="vh">Potential unrecovered deposits in a year</dt><dd>{money(e.annualUnrecovered)} a year</dd></div></dl><p class="small">We’ve assumed the volumes and the {x.unrecovered}%. There are no real figures for the industry yet.</p><p><a href={calc} style="color:inherit;font-weight:620">Put in your own numbers</a></p></div><Photo name={s.photo2 || 'coins'} alt={s.alt2 || 'Cans, plastic bottles, 20p coins and a calculator'} pos="40% 50%" /></section>}
+  {s.partner && <section class="band sage"><div class="wrap split"><h2>We’d like to work with wholesalers</h2><div><p class="lead">We aren’t building wholesale software. Several providers already do that.</p><p>If you can send us deposit data for the groups you supply, their finance teams can see what they’ve paid without ringing yours. We could put your brand on it too. If that’s of interest, get in touch and we’ll talk it through.</p><div class="actions"><a class="btn btn-main" href="/contact/">Start a conversation</a></div></div></div></section>}
+  <section class="band"><div class="wrap split"><h2>Questions to settle before October 2027</h2><div><ul class="ask">{s.ask.map((q) => <li>{q}</li>)}</ul>{!s.partner && <p>The <a href="/drs-readiness-checker/">readiness checker</a> turns your answers into a list of actions.</p>}<Sources ids={s.src} /></div></div></section>
+  <Cta />
+</Base>

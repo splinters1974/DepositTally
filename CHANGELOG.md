@@ -1,0 +1,54 @@
+# Changelog
+
+## 0.3.4 - 30 December 2026
+
+- Fixed oversized headings on iPhones with larger text. Screen-based font formulas were being enlarged several times over, which also stretched the photo grid off the page
+- Layouts reflow when text is enlarged. Tests now run at 100%, 135% and 170% text size
+
+## 0.3.3 - 30 December 2026
+
+- Pages held still left to right on iPhones. Hidden items no longer sit off the side of the screen, and the tests check for that
+
+## 0.3.2 - 30 December 2026
+
+- New compact layout for phones: smaller type, tighter spacing, no sideways swiping. Pages are roughly a quarter to two fifths shorter
+- Prices, site results and quiz answers sit side by side on phones
+- Shorter footer. Repeated photos and buttons dropped on phones only
+
+## 0.3.1 - 30 December 2026
+
+- Professional now covers 10 sites, with a small charge for each extra site up to 25. The form, emails and dashboard use the new prices
+
+## 0.3.0 - 30 December 2026
+
+Early bird offer.
+
+- Visitors reserve a price before launch: three plans, each monthly or for 6, 12 or 24 months
+- Pricing page, homepage and form show the early bird price beside the live price
+- The server works out and stores the price each person was shown
+- Dashboard shows commitment lengths, plans, who would subscribe and the value of those commitments
+- Pilot page and pilot questions removed. The old address redirects to pricing
+- Copy rewritten on every page, with an automated check for common AI phrasing
+
+## 0.2.0 - 30 December 2026
+
+Full redesign.
+
+- New typefaces: Besley for headings, Libre Franklin for text. Brass replaces lime as the accent, taken from the photography
+- Owner's photography across the site, with separate crops for phones
+- Homepage exposure sum is now a sentence you can edit
+- Phones: full-screen menu, action bar, running total on the calculators, swipeable venue photos, tables that restack
+- Rebuilt logo, sharing image and LinkedIn banner
+- Copy tightened. "Every eligible can" softened where some containers are exempt
+
+## 0.1.0 - 29 December 2026
+
+First complete version. Tested locally, not yet deployed.
+
+- 26 public pages: homepage, product, sector, pricing, legal, FAQ and six guides
+- Exposure calculator, return calculator, readiness checker and Excel reconciliation template
+- Waiting list and contact forms with secure storage and campaign tracking
+- Owner dashboard with statuses, notes, search, CSV export and deletion
+- Consent-based Google Analytics, off until a measurement ID is added
+- Logo set, favicon, sharing image, LinkedIn banner and profile image
+- Launch gate that blocks public release until legal details are confirmed

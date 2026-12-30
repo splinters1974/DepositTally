@@ -1,8 +1,8 @@
 # DepositTally
 
-Phase 1 website: a public site, free tools, a waiting list and a private owner dashboard. It tests whether hospitality groups want independent deposit reconciliation software for the UK Deposit Return Scheme (DRS). The subscription platform itself is **not** built here.
+Phase 1 website: a public site, free tools, an early bird offer and a private owner dashboard. It tests whether hospitality groups want independent deposit reconciliation software for the UK Deposit Return Scheme (DRS). The subscription platform itself is **not** built here.
 
-**Status: private staging. Not launched.** Production builds are blocked until the launch items in [docs/launch-checklist.md](docs/launch-checklist.md) are done.
+**Status: built and tested locally. Not yet deployed or launched.** Production builds are blocked until the launch items in [docs/launch-checklist.md](docs/launch-checklist.md) are done.
 
 ## Run it
 
@@ -23,11 +23,13 @@ npm run test:e2e    # browser tests (needs Chrome; set CHROME_PATH if it isn't f
 | Part | Where | Notes |
 | --- | --- | --- |
 | Pages | `src/pages`, `src/layouts`, `src/components` | Astro, output as static HTML |
-| Rules, prices, sources, operator details | `src/data` | Change facts here, once |
+| Rules, sources, operator details | `src/data` | Change facts here, once |
+| Prices, commitment lengths and the early bird discount | `src/lib/pricing.mjs` | One place. The pages, form, emails and dashboard all read it |
 | Calculations | `src/lib/calc.mjs`, `readiness.mjs`, `leads.mjs` | No page code, so they can be tested and reused in Phase 2 |
 | Forms and dashboard API | `netlify/functions`, `netlify/lib` | Netlify Functions |
 | Lead storage | Netlify Blobs, `eu-central-1` | One record per email. Separate stores for live and preview |
 | Excel template | `scripts/build_template.py` | Recalculate in LibreOffice or Excel after building |
+| Photography | `public/img`, `scripts/build_images.py` | Cropped from the owner's originals, with separate phone crops. Other companies' logos are kept out of view |
 | Logos and social images | `scripts/build_brand.py`, `scripts/render-brand.mjs`, `brand/` | Lettering is outlined |
 
 ### Security

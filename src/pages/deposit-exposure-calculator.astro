@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Num from '../components/Num.astro'; import Bar from '../components/Bar.astro'; import Sources from '../components/Sources.astro';
+import { exposure, EXPOSURE_DEFAULTS as D, money, count } from '../lib/calc.mjs'; const e = exposure(D);
+---
+<Base dock={false} title="Deposit Return Scheme calculator for hospitality" description="Free calculator: estimate how much your sites will pay in 20p drinks container deposits each year, and what's at stake if some never come back.">
+  <Head plain title="How much will you have tied up in deposits?" lead="Put in your own numbers. The results update as you type, and nothing you enter here is stored or sent to us." />
+  <section class="band mist"><div class="wrap calc">
+    <form data-calc="exposure" novalidate aria-label="Deposit exposure calculator">
+      <Num id="locations" label="Number of business locations" value={D.locations} />
+      <Num id="containers" label="Eligible containers per location, per month" hint="Cans and PET bottles from 150ml to 3 litres. Leave out glass, kegs, draught and cartons." value={D.containers} />
+      <Num id="deposit" label="Deposit per container" hint="20p is the confirmed amount." value="0.20" unit="£" mode="decimal" />
+      <Num id="borne" label="Share of deposits you bear" hint="Use less than 100% if you charge some of them on to customers." value={D.borne} unit="%" after mode="decimal" />
+      <Num id="unrecovered" label="Share you assume won't come back" hint="Nobody knows this figure yet. Try a low one and a high one." value={D.unrecovered} unit="%" after mode="decimal" />
+      <button class="btn btn-line" type="reset">Reset to the example</button>
+    </form>
+    <div class="out"><h2 style="font-size:1.25rem">Your illustration</h2>
+      <p data-status hidden role="status">Fix the highlighted answers to see your results.</p>
+      <div data-results><dl class="sum" aria-live="polite"><div><dt>Eligible containers in a year</dt><dd data-out="annualContainers">{count(e.annualContainers)}</dd></div><div><dt>Deposits paid each month</dt><dd data-out="monthlyDeposits">{money(e.monthlyDeposits)}</dd></div><div><dt>Deposits paid in a year</dt><dd data-out="annualDeposits">{money(e.annualDeposits)}</dd></div><div><dt>Of which you bear</dt><dd data-out="annualBorne">{money(e.annualBorne)}</dd></div><div><dt>Potential unrecovered, per month</dt><dd data-out="monthlyUnrecovered">{money(e.monthlyUnrecovered)}</dd></div><div class="total"><dt>Potential unrecovered, per year</dt><dd data-out="annualUnrecovered">{money(e.annualUnrecovered)}</dd></div></dl>
+      <Bar back={90} gap={10} label="90% recovered, 10% not recovered" />
+      <div class="actions"><a class="btn btn-main" href="/join/">Reserve my early bird price</a><a class="btn btn-line" data-roi href="/roi-calculator/">Check the return</a></div></div></div>
+  </div></section>
+  <section class="band"><div class="wrap split"><h2>How it's worked out</h2><div><ul><li>Deposits paid in a year = locations × containers per month × 12 × deposit</li><li>Deposits you bear = deposits paid × your share</li><li>Potential unrecovered = deposits you bear × the share you assume won't come back</li></ul><h3>What it leaves out</h3><p>We've assumed every month is the same, so you won't see seasonal peaks. In the first few months after launch your real figure should be lower, because some of your stock won't carry a deposit. We haven't included staff time, storage or the cost of waiting to be repaid.</p><Sources ids={['hospitality', 'transition']} /></div></div></section>
+  <div class="dock" data-result-dock aria-hidden="true"><span>Potential unrecovered,<br />per year</span><b data-out="annualUnrecovered">{money(e.annualUnrecovered)}</b></div>
+  <script>import '../scripts/calculator.js';</script>
+</Base>
