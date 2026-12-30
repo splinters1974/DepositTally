@@ -27,3 +27,5 @@
 | The site says the product isn't open yet | It isn't, and saying otherwise would be misleading |
 | Every page rewritten against the owner's no-AI-slop rules | Owner's request. The browser tests now fail on the commonest tells |
 | Professional is £249 for up to 10 sites, then £15 a month for each extra site (£14, £13 and £12 for 6, 12 and 24 months) | Agreed by the owner. At a flat £249, 25 sites paid about £10 each and the price jumped to £499 at 26 |
+| Brand follows `DepositTally_Logo_Light_Background.png` | The newest of six logo files in the owner's folder, and the same as option 1 on the colour sheet |
+| The light-on-dark logo | Made for this site, because navy lettering disappears on dark backgrounds |

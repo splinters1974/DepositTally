@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 - 30 December 2026
+
+New brand, taken from the owner's logo.
+
+- New logo everywhere: site, favicon, sharing image, LinkedIn banner and profile image
+- Navy, teal and gold sampled from the logo replace the greens and brass
+- One typeface, Google Sans Flex, chosen because its letters closely match the logo. Replaces Besley and Libre Franklin
+- White header on inner pages, so the logo appears in its own colours. A light version is used on dark backgrounds
+- Excel template recoloured to match
+
 ## 0.3.4 - 30 December 2026
 
 - Fixed oversized headings on iPhones with larger text. Screen-based font formulas were being enlarged several times over, which also stretched the photo grid off the page

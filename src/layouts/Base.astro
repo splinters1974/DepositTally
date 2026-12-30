@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import font from '@fontsource-variable/besley/files/besley-latin-wght-normal.woff2?url';
-import font2 from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
+import font from '@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2?url';
 import Logo from '../components/Logo.astro';
 import { site, operator, operatorConfirmed } from '../data/site.mjs';
 const { title, description, path = Astro.url.pathname, noindex = false, over = false, dock = true, schema = [], type = 'website' } = Astro.props;
@@ -20,17 +19,17 @@ const blocked = noindex || !site.live;
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title><meta name="description" content={description} />
   {blocked ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
-  <link rel="preload" href={font} as="font" type="font/woff2" crossorigin /><link rel="preload" href={font2} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
   <noscript><style is:inline>.menu-btn{display:none!important}@media (max-width:1060px){.site-head .wrap{flex-wrap:wrap}.site-head nav{display:block!important;position:static!important;width:100%}}</style></noscript>
   <link rel="canonical" href={canonical} />
   <meta property="og:type" content={type} /><meta property="og:site_name" content={site.name} /><meta property="og:locale" content="en_GB" /><meta property="og:title" content={fullTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={image} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={`DepositTally. ${site.strapline}`} /><meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#102D2B" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content={over ? '#0D1C30' : '#ffffff'} />
   {[...graph, ...(crumbs ? [crumbs] : [])].map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}
 </head>
 <body data-ga={site.gaId}>
   <a class="skip" href="#main">Skip to content</a>
-  <header class:list={["site-head", over ? "over dark-text" : "dark"]}><div class="wrap">
-    <a class="logo" href="/" aria-label="DepositTally home"><Logo onDark /></a>
+  <header class:list={["site-head", over ? "over dark-text" : "light"]}><div class="wrap">
+    <a class="logo" href="/" aria-label="DepositTally home"><Logo onDark={over} /></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><i aria-hidden="true"></i></button>
     <nav id="nav" aria-label="Main"><ul>{nav.map(([h, t]) => <li><a href={h} aria-current={path === h ? 'page' : undefined}>{t}</a></li>)}</ul><a class="btn btn-main" href="/join/">Get the early bird price</a></nav>
   </div></header>
