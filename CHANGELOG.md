@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 - 30 December 2026
+
+- All 25 of the owner's new photos in use. The twelve originals replaced, thirteen added
+- Photos added to the guides, both calculators, the readiness checker, the FAQs and each part of the sector pages
+- Photo names, alt text and focal points now live in `src/data/photos.mjs`
+
 ## 0.4.2 - 30 December 2026
 
 - Photos of plain cans and bottles removed. Labelled photos replace them, and the pub photo is cropped so its fridge is out of view

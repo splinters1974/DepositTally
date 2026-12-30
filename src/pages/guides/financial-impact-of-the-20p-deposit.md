@@ -6,6 +6,7 @@ lead: The deposit affects your cash flow even when every container comes back, a
 date: "2026-12-29"
 sources: [hospitality, vat, gov, ukh]
 order: 2
+photo: figures
 ---
 ## Three separate effects
 

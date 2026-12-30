@@ -4,7 +4,7 @@ import { faqs } from '../data/faqs.mjs'; import { exposure, EXPOSURE_DEFAULTS as
 const total = money(exposure(D).annualUnrecovered);
 ---
 <Base over title="DepositTally: deposit reconciliation for hospitality groups" description="The Deposit Return Scheme starts in October 2027. DepositTally tracks deposits and reconciles reimbursements across your sites. Reserve an early bird price before it opens.">
-  <section class="hero dark"><Photo name="hero" tall="hero-tall" alt="A manager checking figures on a tablet at a hotel bar" sizes="100vw" eager />
+  <section class="hero dark"><Photo name="hero" tall="hero-tall" sizes="100vw" eager />
     <div class="hero-text wrap"><h1>Know what you’re owed. <span class="nb">At every site.</span></h1><p class="lead">From October 2027 you’ll pay a 20p deposit on most cans and plastic bottles you buy. DepositTally shows your finance team what has come back, what’s still due and which sites are falling short.</p><div class="actions"><a class="btn btn-main" href="/join/">Reserve my early bird price</a><a class="btn btn-line" href="/deposit-exposure-calculator/">Calculate your exposure</a></div></div></section>
   <dl class="facts dark wrap"><div><dt>Scheme starts</dt><dd>1 October 2027</dd></div><div><dt>Deposit</dt><dd>20p a container</dd></div><div><dt>Applies to</dt><dd>Cans and PET bottles</dd></div><div><dt>Early bird price</dt><dd>At least 25% off</dd></div></dl>
 
@@ -13,9 +13,9 @@ const total = money(exposure(D).annualUnrecovered);
     <output aria-live="polite">{total}</output><p class="big">a year.</p><p class="err" role="alert"></p>
     <p class="small" style="max-width:56ch">We’ve started with a high-volume group that carries every deposit itself, and we picked 10% as an example because nobody has real figures yet. Leave out glass and draught, which carry no deposit.</p>
     <p style="margin:0"><a id="saying-more" href="/deposit-exposure-calculator/" style="color:inherit;font-weight:620">See the full calculation</a></p></form>
-    <Photo name="desk" alt="Someone going through figures beside a stack of 20p coins" sizes="(min-width: 1000px) 40vw, 100vw" pos="100% 70%" /></section>
+    <Photo name="count" sizes="(min-width: 1000px) 40vw, 100vw" /></section>
 
-  <section class="beside"><Photo name="stockroom" alt="A manager and a colleague checking drinks in a hotel stockroom" pos="90% 30%" /><div class="beside-text"><h2>The money goes out through your supplier and comes back through the scheme</h2><p class="lead">You pay the deposit on your drinks invoice. To get it back, your sites have to keep the empties, bag them and hand them over, and the scheme then pays you separately. Most finance systems weren’t set up to match those two things, so here’s how DepositTally does it each month.</p><Process /></div></section>
+  <section class="beside"><Photo name="sorting" /><div class="beside-text"><h2>The money goes out through your supplier and comes back through the scheme</h2><p class="lead">You pay the deposit on your drinks invoice. To get it back, your sites have to keep the empties, bag them and hand them over, and the scheme then pays you separately. Most finance systems weren’t set up to match those two things, so here’s how DepositTally does it each month.</p><Process /></div></section>
 
   <section class="band dark"><div class="wrap"><div class="split" style="margin-bottom:clamp(32px,4vw,64px)"><h2 style="margin:0">See which deposits are late and which have gone missing</h2><p class="lead" style="margin:0">At month-end you get one statement for the whole group. It separates payments that are still on their way from containers nobody can account for, and lists the sites and suppliers worth ringing first.</p></div><Concept /></div></section>
 
@@ -25,6 +25,6 @@ const total = money(exposure(D).annualUnrecovered);
 
   <section class="band"><div class="wrap split"><div><h2>Questions we’d expect you to ask</h2><p><a href="/faqs/">Read all the answers</a></p></div><div>{faqs.filter((f) => f.home).map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}</div></div></section>
 
-  <section class="beside dark"><div class="beside-text"><h2>Have it running before the first deposit is due</h2><p class="lead">The scheme starts on 1 October 2027 and we plan to open before then, so you’ll have time to add your sites and suppliers and get your managers used to it.</p><p>The early bird offer closes on the day we go live.</p><div class="actions"><a class="btn btn-main" href="/join/">Reserve my early bird price</a><a class="btn btn-line" href="/how-it-works/">See how it works</a></div></div><Photo name="meeting-tall" alt="Two hospitality managers going through figures at a table" /></section>
+  <section class="beside dark"><div class="beside-text"><h2>Have it running before the first deposit is due</h2><p class="lead">The scheme starts on 1 October 2027 and we plan to open before then, so you’ll have time to add your sites and suppliers and get your managers used to it.</p><p>The early bird offer closes on the day we go live.</p><div class="actions"><a class="btn btn-main" href="/join/">Reserve my early bird price</a><a class="btn btn-line" href="/how-it-works/">See how it works</a></div></div><Photo name="finance" /></section>
   <script>import '../scripts/home.js';</script>
 </Base>

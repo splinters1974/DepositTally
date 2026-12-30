@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'; import Head from '../components/Head.a
 import { exposure, EXPOSURE_DEFAULTS as D, money, count } from '../lib/calc.mjs'; const e = exposure(D);
 ---
 <Base dock={false} title="Deposit Return Scheme calculator for hospitality" description="Free calculator: estimate how much your sites will pay in 20p drinks container deposits each year, and what's at stake if some never come back.">
-  <Head plain title="How much will you have tied up in deposits?" lead="Put in your own numbers. The results update as you type, and nothing you enter here is stored or sent to us." />
+  <Head photo="count" title="How much will you have tied up in deposits?" lead="Put in your own numbers. The results update as you type, and nothing you enter here is stored or sent to us." />
   <section class="band mist"><div class="wrap calc">
     <form data-calc="exposure" novalidate aria-label="Deposit exposure calculator">
       <Num id="locations" label="Number of business locations" value={D.locations} />

@@ -6,6 +6,7 @@ lead: Some deposits will always be outstanding at month-end. This guide helps yo
 date: "2026-12-29"
 sources: [hospitality, ukh, transition]
 order: 6
+photo: collection
 ---
 ## Five places a deposit can be
 

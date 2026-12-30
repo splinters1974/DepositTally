@@ -1,5 +1,5 @@
 ---
 import Photo from './Photo.astro';
-const { title, lead, photo, alt, pos, plain = false } = Astro.props;
+const { title, lead, photo, pos, plain = false } = Astro.props;
 ---
-<div class:list={['page-head', plain ? 'plain' : 'dark', { photo }]}><div class="text"><h1>{title}</h1>{lead && <p class="lead">{lead}</p>}<slot /></div>{photo && <Photo name={photo} alt={alt} pos={pos} eager />}</div>
+<div class:list={['page-head', plain && !photo ? 'plain' : 'dark', { photo }]}><div class="text"><h1>{title}</h1>{lead && <p class="lead">{lead}</p>}<slot /></div>{photo && <Photo name={photo} pos={pos} eager />}</div>

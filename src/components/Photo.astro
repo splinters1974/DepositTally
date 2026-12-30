@@ -1,8 +1,8 @@
 ---
-/* Responsive photo. Files are made by scripts/build_images.py. */
-const SIZES = { hero: [960, 1672], 'hero-tall': [712], hotel: [640, 1206], 'hotel-wide': [800, 1536], 'pub-tall': [640, 1020], wholesale: [640, 1000, 1536], leisure: [640, 1000, 1536], finance: [640, 1206], desk: [640, 1000, 1536], stockroom: [640, 1336], meeting: [640, 1000, 1536], 'meeting-tall': [640, 1070] };
-const RATIO = { hero: 941 / 1672, 'hero-tall': 885 / 712, hotel: 1024 / 1206, 'hotel-wide': 900 / 1536, 'pub-tall': 1024 / 1020, finance: 1024 / 1206, stockroom: 1024 / 1336, 'meeting-tall': 940 / 1070 };
-const { name, alt = '', sizes = '(min-width: 900px) 50vw, 100vw', eager = false, tall, pos } = Astro.props;
-const set = (n) => SIZES[n].map((w) => `/img/${n}-${w}.webp ${w}w`).join(', '); const w = SIZES[name].at(-1); const h = Math.round(w * (RATIO[name] || 2 / 3));
+/* Responsive photo. Names, alt text and focal points are in src/data/photos.mjs. */
+import { photos, widths } from '../data/photos.mjs';
+const { name, sizes = '(min-width: 900px) 50vw, 100vw', eager = false, tall, pos, alt } = Astro.props;
+const p = photos[name]; if (!p) throw new Error(`No photo called ${name}`);
+const set = (n) => widths(n).map((w) => `/img/${n}-${w}.webp ${w}w`).join(', '); const w = p.w || 1536, h = p.h || 1024;
 ---
-<picture>{tall && <source media="(max-width: 899px)" srcset={set(tall)} sizes="100vw" />}<img src={`/img/${name}-${w}.webp`} srcset={set(name)} sizes={sizes} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={pos && `object-position:${pos}`} /></picture>
+<picture>{tall && <source media="(max-width: 899px)" srcset={set(tall)} sizes="100vw" />}<img src={`/img/${name}-${w}.webp`} srcset={set(name)} sizes={sizes} width={w} height={h} alt={alt ?? p.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={!tall && `object-position:${pos || p.pos}`} /></picture>

@@ -6,6 +6,7 @@ lead: None of this is difficult, but purchasing, operations, tills and finance a
 date: "2026-12-29"
 sources: [hospitality, hospitalityPage, registration, transition, ukh]
 order: 1
+photo: canteen
 ---
 ## Start with what you buy
 

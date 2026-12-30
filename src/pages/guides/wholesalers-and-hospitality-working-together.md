@@ -6,6 +6,7 @@ lead: Every delivery will carry a deposit from the wholesaler to the venue. If b
 date: "2026-12-29"
 sources: [wholesale, hospitality, transition]
 order: 5
+photo: wholesale
 ---
 ## What the wholesaler has to do
 

@@ -6,6 +6,7 @@ lead: Fifteen things to settle before October 2027. The first three are the most
 date: "2026-12-29"
 sources: [hospitality, wholesale, vat, transition, registration]
 order: 4
+photo: finance
 ---
 ## Size it
 

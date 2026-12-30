@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Num from '../components/Num.astro'; import { ROI_DEFAULTS as D, roi, money, pct } from '../lib/calc.mjs'; const r = roi(D);
 ---
 <Base dock={false} title="Deposit reconciliation return calculator" description="Work out whether deposit reconciliation software would pay for itself, using your own deposit spend and assumptions.">
-  <Head plain title="Would it pay for itself?" lead="Put in your own assumptions and see how the sums come out. We can't give you customer results to base it on, because DepositTally isn't open yet." />
+  <Head photo="figures" title="Would it pay for itself?" lead="Put in your own assumptions and see how the sums come out. We can't give you customer results to base it on, because DepositTally isn't open yet." />
   <section class="band mist"><div class="wrap calc">
     <form data-calc="roi" novalidate aria-label="Return on investment calculator">
       <Num id="deposits" label="Deposits you bear in a year" hint="The exposure calculator can work this out." value={D.deposits} unit="£" mode="decimal" />

@@ -6,6 +6,7 @@ lead: If every site records deposits in its own way, you can't compare them. Thi
 date: "2026-12-29"
 sources: [hospitality, wholesale, transition]
 order: 3
+photo: meeting
 ---
 ## Keep two balances
 
