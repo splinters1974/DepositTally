@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 - 30 December 2026
+
+- Fixed oversized headings on iPhones with larger text. Screen-based font formulas were being enlarged several times over, which also stretched the photo grid off the page
+- Layouts reflow when text is enlarged. Tests now run at 100%, 135% and 170% text size
+
 ## 0.3.3 - 30 December 2026
 
 - Pages held still left to right on iPhones. Hidden items no longer sit off the side of the screen, and the tests check for that
