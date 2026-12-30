@@ -32,7 +32,7 @@ export function validateLead(b) {
   if (!errors.email && !EMAIL.test(v.email)) errors.email = 'Enter an email address like name@company.co.uk.';
   choice('sector', SECTORS, true, 'Choose your sector.');
   const n = clean(b.locations, 10).replace(/,/g, '');
-  if (!/^\d+$/.test(n) || Number(n) < 1 || Number(n) > 10000) errors.locations = 'Enter the number of locations, from 1 to 10,000.';
+  if (!/^\d+$/.test(n) || Number(n) < 2 || Number(n) > 10000) errors.locations = 'Enter 2 or more sites. For one site, our free spreadsheet will do the job.';
   else v.locations = Number(n);
   text('jobTitle', 'job title', 100, false);
   text('challenge', 'challenge', 1000, false);

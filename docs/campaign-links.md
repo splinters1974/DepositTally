@@ -2,6 +2,8 @@
 
 These work once the domain is live. The tags follow the visitor to the form and are saved with the registration. Never put a name, email or company in a link.
 
+Start with hotel groups, then leisure. Aim for 5 or more sites buying at least 2,000 cans and plastic bottles each a month. Hold back on pubs and single sites.
+
 ## Hotel groups
 
 - Email: `https://deposittally.com/hotels/?utm_source=outreach&utm_medium=email&utm_campaign=validation-2027&utm_content=hotels`

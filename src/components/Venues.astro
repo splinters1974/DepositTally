@@ -3,8 +3,8 @@ import Photo from './Photo.astro';
 const { skip } = Astro.props;
 const all = [
   { h: '/hotels/', t: 'Hotels', p: "Bedroom water, minibars, bars and conferences.", i: 'hotel' },
-  { h: '/pubs-and-restaurants/', t: 'Pubs and restaurants', p: 'Poured, table service and takeaway drinks.', i: 'pub' },
   { h: '/leisure-and-entertainment/', t: 'Leisure and entertainment', p: 'Event days, concessions and free drinks.', i: 'leisure' },
+  { h: '/pubs-and-restaurants/', t: 'Pubs and restaurants', p: 'Poured, table service and takeaway drinks.', i: 'pub' },
   { h: '/wholesalers/', t: 'Wholesalers', p: "Invoices, credit notes and customer queries.", i: 'wholesale' },
 ].filter((v) => v.h !== skip);
 ---

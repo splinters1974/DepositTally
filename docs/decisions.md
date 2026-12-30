@@ -32,4 +32,7 @@
 | Drinks labels shown in photos | Owner's request. Earlier crops hid them |
 | Plans renamed Single Site, Small Group, Large Group and Enterprise | Owner's decision. The old names didn't say who each plan was for |
 | Payback calculator leads with containers a day to break even, and says no when it doesn't pay | There are no customer results, so "pays back quickly" can't be claimed. Break-even only needs our price and the 20p deposit |
-| Single Site stays on sale but isn't promoted | At example volumes a single pub wouldn't cover the cost. The site points low-volume venues to the free spreadsheet |
+| No plan for a single site. Registration, pricing and the payback calculator start at 2 sites | Owner asked for everything to be aimed at multi-site groups. Anyone with one site is sent to the free spreadsheet |
+| One pricing rule: £29 for the first site and £19 for each extra one, month by month. £27 and £18, £26 and £17, £23 and £15 for 6, 12 and 24 months | Agreed by the owner. Replaces the flat Small Group price and the Large Group base price, which made groups of 2 and 6 sites pay far too much each. Smaller Large Groups now bring in less |
+| Target: 5 or more sites, each buying at least 2,000 cans and plastic bottles a month. Hotels first, then leisure | Owner asked to target large numbers. The threshold is ours: from 5 sites it pays back at both prices if 10% goes missing and we recover half. It needs checking with real purchase figures |
+| The pubs page says its example volume probably wouldn't pay back | At 1,200 a site it doesn't, at any group size |

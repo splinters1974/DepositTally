@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 - 30 December 2026
+
+- One pricing rule at every size: a first-site price, then a flat amount for each extra site. No more jumps between plans
+- Site now aimed at high-volume groups, hotels and leisure first. New section on the homepage and pricing page says who it suits and who should use the free spreadsheet
+- All six guides, the FAQs, sector pages, readiness checker and form rewritten for multi-site groups
+- Single Site plan removed. Registration starts at 2 sites
+- Dashboard and CSV show which registrations fit the target
+
 ## 0.6.0 - 30 December 2026
 
 - Plans renamed: Single Site, Small Group, Large Group and Enterprise

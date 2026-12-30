@@ -5,7 +5,7 @@ const params = new URLSearchParams(location.search); let timer;
 for (const n of names) if (params.has(n) && !parseField(n, params.get(n)).error) { form.elements[n].value = params.get(n); if (n === 'containers') form.elements.venue.value = 'other'; }
 function show() {
   const { values, errors } = parseAll(names, Object.fromEntries(names.map((n) => [n, form.elements[n].value])));
-  if (values.locations === 0) errors.locations = 'How many sites? Enter 1 or more.';
+  if (values.locations < 2) errors.locations = 'DepositTally is for groups, so enter 2 or more sites. For one site, use our free spreadsheet.';
   for (const n of names) { document.getElementById(`${n}-err`).textContent = errors[n] || ''; if (errors[n]) form.elements[n].setAttribute('aria-invalid', 'true'); else form.elements[n].removeAttribute('aria-invalid'); }
   if (errors.unrecovered || errors.found || errors.borne) assume.open = true;
   const ok = !Object.keys(errors).length; box.querySelector('[data-results]').hidden = !ok; box.querySelector('[data-status]').hidden = ok; if (!ok) return false;

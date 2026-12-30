@@ -1,0 +1,7 @@
+---
+/* Who the product is for. The figures come from TARGET in payback.mjs, and a unit test checks they still pay back. */
+import { TARGET } from '../lib/payback.mjs'; import { count } from '../lib/calc.mjs';
+---
+<section class="band"><div class="wrap split"><div><h2>Built for groups that sell a lot of cans and plastic bottles</h2><p class="small">The {count(TARGET.containers)} is our own rule of thumb. It assumes 10% of deposits go missing and we help you find half of them. Nobody has real figures yet.</p></div><ul class="rows">
+  <li><h3>It should suit you if</h3><p>You run {TARGET.sites} or more hotels, stadiums, arenas, holiday parks or busy bars, and each one buys at least {count(TARGET.containers)} cans and plastic bottles a month.</p><p style="margin-top:.7em"><a href="/roi-calculator/">Check your numbers</a></p></li>
+  <li><h3>You probably don’t need it if</h3><p>Your sites are few and quiet, or they mostly sell draught and glass, which carry no deposit. Our spreadsheet will do the job and it’s free.</p><p style="margin-top:.7em"><a href="/deposit-reconciliation-template/">Get the spreadsheet</a></p></li></ul></div></section>

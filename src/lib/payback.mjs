@@ -1,6 +1,9 @@
 /* Would DepositTally pay for itself? Pure calculations: no rounding here except the prices, which come from pricing.mjs. */
 import { quote, early, LARGE } from './pricing.mjs';
 export const DEPOSIT = 0.2;
+/* Who we sell to: groups this size pay back at both prices on our assumptions. Used on the site and in the dashboard. */
+export const TARGET = { sites: 5, containers: 2000 };
+export const isTarget = (l) => l.locations >= TARGET.sites && l.containers >= TARGET.containers;
 /* Example volumes, the same as on the sector pages. They are our assumptions, not industry figures. */
 export const VENUES = [['hotel', 'Hotel', 3000], ['pub', 'Pub or restaurant', 1200], ['leisure', 'Leisure venue', 9000], ['other', 'Something else', null]];
 export const PAYBACK_DEFAULTS = { locations: 15, containers: 3000, borne: 100, unrecovered: 10, found: 50 };
