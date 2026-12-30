@@ -4,19 +4,19 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import FormulaRule
-F='Arial'; FOREST='102D2B'; EM='176D53'; FRESH='B5E882'; MIST='E7ECE9'; YEL='FFF9D6'
-thin=Side(style='thin',color='CFD9D4'); box=Border(bottom=thin)
+F='Arial'; NAVY='13263F'; EM='037874'; FRESH='F6DDAF'; MIST='E8F3F2'; YEL='FFF9D6'
+thin=Side(style='thin',color='C9D5DB'); box=Border(bottom=thin)
 wb=Workbook()
 def sheet(t,title,sub,widths):
     ws=wb.create_sheet(t); ws.sheet_view.showGridLines=False
-    ws['A1']=title; ws['A1'].font=Font(name=F,size=18,bold=True,color=FOREST); ws['A2']=sub; ws['A2'].font=Font(name=F,size=10,color='4A625E')
+    ws['A1']=title; ws['A1'].font=Font(name=F,size=18,bold=True,color=NAVY); ws['A2']=sub; ws['A2'].font=Font(name=F,size=10,color='4B5D70')
     ws.row_dimensions[1].height=30
     for i,w in enumerate(widths): ws.column_dimensions[chr(65+i)].width=w
     ws.page_setup.orientation='landscape'; ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=0; ws.sheet_properties.pageSetUpPr.fitToPage=True
     return ws
 def head(ws,row,labels):
     for i,l in enumerate(labels,1):
-        c=ws.cell(row,i,l); c.font=Font(name=F,size=10,bold=True,color='FFFFFF'); c.fill=PatternFill('solid',fgColor=FOREST); c.alignment=Alignment(wrap_text=True,vertical='center')
+        c=ws.cell(row,i,l); c.font=Font(name=F,size=10,bold=True,color='FFFFFF'); c.fill=PatternFill('solid',fgColor=NAVY); c.alignment=Alignment(wrap_text=True,vertical='center')
     ws.row_dimensions[row].height=62
 def put(ws,ref,v,fmt=None,inp=False,bold=False,wrap=False):
     c=ws[ref]; c.value=v; c.font=Font(name=F,size=10,bold=bold,color='0000FF' if inp else '000000'); c.border=box
