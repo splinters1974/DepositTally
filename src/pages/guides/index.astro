@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'; import Head from '../../components/
 const guides = Object.values(import.meta.glob('./*.md', { eager: true })).sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 ---
 <Base title="Guides and resources" description="Practical guides to the Deposit Return Scheme for hospitality finance and operations teams, plus free tools and an Excel template.">
-  <Head plain title="Guides for finance and operations teams" lead="Short, practical and sourced. We say when something hasn't been decided yet." />
+  <Head plain title="Guides for finance and operations teams" lead="Practical guides to preparing for the scheme, with links to the official guidance. Where the rules haven't been settled, we say so." />
   <section class="band"><div class="wrap"><ul class="rows two">{guides.map((g) => <li><h2 style="font-size:1.25rem;margin-bottom:6px"><a href={g.url.replace(/\/?$/, '/')}>{g.frontmatter.title}</a></h2><p>{g.frontmatter.description}</p></li>)}</ul></div></section>
   <section class="band mist"><div class="wrap split"><h2>Free tools</h2><ul class="rows"><li><h3><a href="/deposit-return-scheme-explained/">The scheme explained</a></h3><p>Rules, dates and national differences on one page.</p></li><li><h3><a href="/deposit-exposure-calculator/">Exposure calculator</a></h3><p>What your sites could pay in deposits.</p></li><li><h3><a href="/drs-readiness-checker/">Readiness checker</a></h3><p>Ten questions and a list of actions.</p></li><li><h3><a href="/deposit-reconciliation-template/">Excel template</a></h3><p>Track deposits by site and month.</p></li></ul></div></section>
   <Cta />

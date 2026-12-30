@@ -2,14 +2,14 @@
 layout: ../../layouts/Guide.astro
 title: Understanding the financial impact of the 20p deposit
 description: How the 20p container deposit affects cash flow, losses, tills and VAT for hospitality businesses, with worked examples.
-lead: A deposit isn't a cost. A deposit you don't get back is. In between, it's money you've lent to the supply chain.
+lead: The deposit affects your cash flow even when every container comes back, and your margin when some don't. Here's how to work out both.
 date: "2026-12-29"
 sources: [hospitality, vat, gov, ukh]
 order: 2
 ---
 ## Three separate effects
 
-It helps to keep these apart, because they need different fixes.
+Keep these apart when you do the sums, because you'd fix each one differently.
 
 1. **Cash tied up.** You pay the deposit when you buy the drink and get it back after the empty has been returned and verified.
 2. **Deposits lost.** Containers that leave, get crushed or are rejected.
@@ -31,7 +31,7 @@ For the same group, £96,000 of deposits a year means every one percentage point
 | 5% | £4,800 |
 | 10% | £9,600 |
 
-Nobody has real UK hospitality figures yet, because the scheme hasn't started. Be wary of anyone who quotes you one.
+Nobody has real UK hospitality figures yet, because the scheme hasn't started. If someone quotes you one, ask where it came from.
 
 ## Charging customers changes the sum
 
@@ -43,4 +43,4 @@ HMRC has set out a plan under which businesses in the supply chain won't account
 
 ## What to do with this
 
-Put your own volumes into the [exposure calculator](/deposit-exposure-calculator/). Run it at 2% and at 10%. If the difference matters to you, controls are worth paying for. If it doesn't, keep it simple.
+Put your own volumes into the [exposure calculator](/deposit-exposure-calculator/). Run it at 2% and at 10%. If the gap between the two is a worry, it's worth paying for better controls. If it's small, a spreadsheet will do.

@@ -21,13 +21,6 @@ export const operator = {
 };
 export const operatorConfirmed = Boolean(operator.legalName && operator.address && operator.contactEmail);
 
-export const plans = [
-  { id: 'essential', name: 'Essential', sites: '1 site', min: 1, max: 1, price: 29, from: false, fit: 'A single venue that wants a clear monthly position.' },
-  { id: 'business', name: 'Business', sites: 'Up to 5 sites', min: 2, max: 5, price: 99, from: false, fit: 'A small group comparing a handful of venues.' },
-  { id: 'professional', name: 'Professional', sites: 'Up to 25 sites', min: 6, max: 25, price: 249, from: false, fit: 'A regional group with a central finance team.' },
-  { id: 'enterprise', name: 'Enterprise', sites: '26 sites or more', min: 26, max: Infinity, price: 499, from: true, fit: 'Larger estates with several suppliers and systems.' },
-];
-export const planFor = (n) => plans.find((p) => n >= p.min && n <= p.max) || plans[0];
 
 export const sources = {
   hospitality: { title: 'Guidance for Hospitality', by: 'Exchange for Change', url: 'https://media.exchangeforchange.co.uk/assets/26750_Operations_Guidance_Hospitality_HR_1_1_1_3a1d973f82.pdf' },

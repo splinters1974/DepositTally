@@ -14,7 +14,7 @@
 ## Should do
 
 - [ ] Set up email: Resend account, verify the domain, then set `RESEND_API_KEY`, `MAIL_FROM` and `NOTIFY_TO`
-- [ ] Create a GA4 property and set `PUBLIC_GA_ID`. Mark `waitlist_submit` as the key event. Mark `pilot_interest` and `contact_submit` too if useful
+- [ ] Create a GA4 property and set `PUBLIC_GA_ID`. Mark `waitlist_submit` as the key event. Mark `contact_submit` too if useful. `offer_term_view` shows which commitment lengths people try
 - [ ] Set up a mailbox or forward on the domain
 
 ## Go live
@@ -24,3 +24,10 @@
 - [ ] Send one real registration, find it in the dashboard, then delete it
 - [ ] Verify the domain in Search Console, submit `/sitemap-index.xml` and request indexing
 - [ ] Recheck every rule against Exchange for Change, and update the review date
+
+## The early bird offer
+
+- [ ] Confirm the prices, the 25% discount and the terms in `src/lib/pricing.mjs`
+- [ ] When DepositTally opens, charge the live prices shown. If they never go up, the saving advertised was misleading
+- [ ] Email everyone who registered, and keep their price open for 30 days
+- [ ] Decide what happens to 6, 12 and 24 month subscribers if the scheme is delayed

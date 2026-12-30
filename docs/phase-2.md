@@ -10,7 +10,7 @@ If the second answer is poor, the product is container control and exposure repo
 
 ## The smallest useful version
 
-Upload a supplier invoice file, record collections and enter payments. Show paid, back, on its way and unexplained, by site. Run the first pilots by hand with the Excel template before writing any software.
+Upload a supplier invoice file, record collections and enter payments. Show paid, back, on its way and unexplained, by site. Work with the first few customers by hand with the Excel template before writing any software.
 
 ## Later, only with paying customers
 

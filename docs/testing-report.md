@@ -4,11 +4,11 @@ Tested locally against the built site, using the real functions and a local copy
 
 | Area | Result |
 | --- | --- |
-| Calculation, rules, server and security tests | 22 of 22 passed |
-| Browser tests | 17 of 17 passed |
+| Calculation, rules, server and security tests | 24 of 24 passed |
+| Browser tests | 18 of 18 passed |
 | Accessibility (axe, WCAG 2.2 AA and best practice), every page at 390px and 1366px | No issues found |
 | Layout at 320, 390, 820 and 1366px, every page | No sideways scrolling or script errors |
-| Lighthouse, 5 pages, mobile and desktop | Performance 98 to 100, accessibility and best practices 100. SEO 66 to 69 because staging is hidden from search |
+| Lighthouse, 5 pages, mobile and desktop | Performance 98 to 100, accessibility and best practices 100. SEO 66 to 69 because staging is hidden from search. Measured before the early bird change |
 
 ## Checked by hand
 

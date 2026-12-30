@@ -12,5 +12,17 @@
 | Campaign tags travel in links, not in cookies | Nothing is stored on the visitor's device, so no consent is needed |
 | Netlify Blobs, not a paid database | No extra cost, and enough for hundreds of leads. Move to a database if Phase 2 goes ahead |
 | Photography cropped to hide drinks brands | Several originals show Coca-Cola, Pepsi, Evian, Heineken and other logos. Using them could suggest an endorsement |
-| The images appear to be AI-generated | Don't describe the people as customers or staff. Swap in real pilot customers when there are some |
+| The images appear to be AI-generated | Don't describe the people as customers or staff. Swap in real customers when there are some |
 | Wales is included at 20p for cans and PET | The brief named only three nations. Current official guidance covers all four |
+
+# Changes on 30 December 2026
+
+| Decision | Reason |
+| --- | --- |
+| Early bird offer replaces the waiting list and pilot | Owner's decision. The site now sells a finished product and measures who would commit, and for how long |
+| Early bird price is 25% off, rounded down to the pound | Proposed, not confirmed by the owner |
+| Live prices fall with commitment: about 5%, 10% and 20% off for 6, 12 and 24 months | Proposed. The £29, £99 and £249 monthly prices come from the brief |
+| The early bird price covers the first commitment only | Owner's decision. Someone paying monthly gets one month at that price |
+| No limit on places | A made-up limit would be misleading. The offer closes on the day the product opens |
+| The site says the product isn't open yet | It isn't, and saying otherwise would be misleading |
+| Every page rewritten against the owner's no-AI-slop rules | Owner's request. The browser tests now fail on the commonest tells |

@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 title: "A finance director's checklist for DRS preparation"
 description: "Fifteen checks for finance directors before the Deposit Return Scheme starts: exposure, suppliers, ledger, controls and reporting."
-lead: Fifteen things to settle before October 2027. If you can only do three this quarter, do the first three.
+lead: Fifteen things to settle before October 2027. The first three are the most urgent.
 date: "2026-12-29"
 sources: [hospitality, wholesale, vat, transition, registration]
 order: 4
@@ -11,7 +11,7 @@ order: 4
 
 1. **Count eligible containers by site.** PET, aluminium and steel, 150ml to 3 litres.
 2. **Ask your top suppliers how the deposit will appear on invoices.** Official guidance says it doesn't have to be a separate line. Get the answer in writing.
-3. **Name one owner.** Deposits touch purchasing, operations and finance. If all three own it, nobody does.
+3. **Name one owner.** Deposits touch purchasing, operations and finance. Pick one person, or it'll fall between them.
 4. **Estimate cash tied up**, and add it to the 2027/28 forecast.
 
 ## Decide the policy
@@ -22,7 +22,7 @@ order: 4
 
 ## Set up the books
 
-8. **Give deposits their own balance sheet code.** Mixing them into cost of sales hides both the asset and the loss. Agree the treatment with your auditor.
+8. **Give deposits their own balance sheet code.** If they go into cost of sales, you won't be able to see what you're owed or what you've lost. Agree the treatment with your auditor.
 9. **Agree the VAT treatment with your adviser** once Finance Bill 2026-27 has passed.
 10. **Decide when an unrecovered deposit is written off**, and who approves it.
 
@@ -31,10 +31,10 @@ order: 4
 11. **Set a count.** Monthly at least, more often at high-volume sites.
 12. **Record every handover.** Date, site, number of bags, reference and signature.
 13. **Match payments to collections.** Set a number of days after which a missing payment gets chased.
-14. **Treat full bags like cash.** Lock them up and limit who can move them.
+14. **Lock up full bags.** Each one is worth money, so limit who can move them.
 
 ## Report it
 
 15. **Add one line to the monthly pack:** deposits paid, recovered, on their way and unexplained, by site.
 
-If that line stays small, you can stop there. That's a good result, not a missed opportunity.
+If that line stays small, you don't need to do much more.

@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 title: Preparing your hospitality business for the Deposit Return Scheme
 description: A practical timeline for hospitality groups getting ready for the 20p container deposit, from January 2027 to the first month after launch.
-lead: You have until 1 October 2027. The work itself isn't hard, but it needs purchasing, operations, tills and finance to agree with each other.
+lead: None of this is difficult, but purchasing, operations, tills and finance all have to agree on it before 1 October 2027. Here's an order to do it in.
 date: "2026-12-29"
 sources: [hospitality, hospitalityPage, registration, transition, ukh]
 order: 1
@@ -17,7 +17,7 @@ Multiply by four for a rough year, then by 20p. If the answer is small, keep you
 
 **Choose how drinks will be served.** When staff pour a can into a glass, you keep the can and its value. When you hand over the can, you may lose both. For some sites, changing the serve will do more than any system.
 
-**Choose whether to charge on site.** You can choose to charge customers the deposit for containers used on your premises, although in Scotland this is still subject to parliamentary approval. Charging moves the cost to the customer. It also adds a line to every bill and a conversation to every table.
+**Choose whether to charge on site.** You can choose to charge customers the deposit for containers used on your premises, although in Scotland this is still subject to parliamentary approval. If you charge, the customer carries the cost, but it adds a line to the bill and your staff will have to explain it.
 
 **Register.** Exchange for Change says registration reopens in January 2027 for a second phase that includes hospitality.
 
@@ -30,10 +30,10 @@ Multiply by four for a rough year, then by 20p. If the answer is small, keep you
 
 ## July to September: test
 
-Run one site as if the scheme were live. Bag the empties, count them and compare the count with what you bought. The gap you find is the most useful number you'll have before launch, because it's yours.
+Run one site as if the scheme were live. Bag the empties, count them and compare the count with what you bought. The gap between the two is a much better guide to your likely losses than any example we could give you.
 
 Train staff on three things: when to charge, what goes in the bag, and why it can't be crushed.
 
-## October: expect it to be messy
+## October: allow for old stock
 
 Drinks filled before 1 October 2027 sit outside the scheme and can still be sold. Under the provisional guidance they carry no deposit. You could have both types in the same fridge for months, so don't use total purchases to work out what you're owed. Use the deposits you were actually charged.

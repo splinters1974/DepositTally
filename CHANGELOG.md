@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 - 30 December 2026
+
+Early bird offer.
+
+- Visitors reserve a price before launch: three plans, each monthly or for 6, 12 or 24 months
+- Pricing page, homepage and form show the early bird price beside the live price
+- The server works out and stores the price each person was shown
+- Dashboard shows commitment lengths, plans, who would subscribe and the value of those commitments
+- Pilot page and pilot questions removed. The old address redirects to pricing
+- Copy rewritten on every page, with an automated check for common AI phrasing
+
 ## 0.2.0 - 30 December 2026
 
 Full redesign.

@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 title: How to tell outstanding deposit reimbursements from actual losses
 description: Late, short, rejected or lost? How to sort unrecovered container deposits so you chase the right ones and write off only what's gone.
-lead: At any month-end, some of your deposits will be missing. Most of them may simply be late. The skill is telling which.
+lead: Some deposits will always be outstanding at month-end. This guide helps you work out which ones to wait for, which to chase and which to write off.
 date: "2026-12-29"
 sources: [hospitality, ukh, transition]
 order: 6
@@ -17,7 +17,7 @@ order: 6
 | Returned but rejected | Yes, unless you can challenge it | Fix the cause |
 | Left the building | Yes | Fix the control |
 
-Only the last two are losses. Lump all five together and you'll either panic or ignore the lot.
+Only the last two are losses. If you report all five as one figure, it'll look much worse than it is.
 
 ## Use age to separate late from lost
 
@@ -40,4 +40,4 @@ You can only find out if you know what was in the bags. Record the site, date, n
 
 ## When to write it off
 
-When you've counted, checked for transfers, chased the payment and still can't explain it. Record why. If the same reason keeps coming up at the same site, you've found something you can fix.
+When you've counted, checked for transfers, chased the payment and still can't explain it. Record why. If the same reason keeps coming up at one site, speak to the manager about it.

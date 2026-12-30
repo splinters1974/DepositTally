@@ -9,6 +9,11 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+[[redirects]]
+  from = "/founding-customers/*"
+  to = "/pricing/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

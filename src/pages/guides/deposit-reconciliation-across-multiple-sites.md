@@ -2,12 +2,12 @@
 layout: ../../layouts/Guide.astro
 title: Deposit reconciliation across multiple business locations
 description: How to reconcile container deposits across several hospitality sites, with two running balances, a month-end routine and fair site comparisons.
-lead: One site can manage with a notebook. Twenty sites using twenty methods can't be compared, and that's where shortfalls hide.
+lead: If every site records deposits in its own way, you can't compare them. This is a method you can use across the whole group.
 date: "2026-12-29"
 sources: [hospitality, wholesale, transition]
 order: 3
 ---
-## Keep two balances, not one
+## Keep two balances
 
 Most confusion comes from mixing up containers and money. Track them separately for each site.
 
@@ -25,7 +25,7 @@ When a container is returned, it leaves the first balance and joins the second. 
 
 The first closing balance tells you what *should* still be on site, full or empty. Count what's there. If the books say 2,000 and you count 1,700, then 300 containers and £60 have gone.
 
-Without a count, a growing balance could be stock, or it could be losses. You can't tell.
+Without a count, you can't tell whether a growing balance is stock or losses.
 
 ## A month-end routine
 
@@ -45,10 +45,10 @@ Your biggest site will nearly always have the biggest shortfall in pounds. Divid
 | A | 6,000 | 240 | 4% |
 | B | 1,500 | 180 | 12% |
 
-Site A lost more. Site B has the problem. The figures are made up, but the pattern is a common one in stock control.
+Site A lost more containers, but Site B is losing them three times as fast, so we'd start there. (These figures are made up to show the method.)
 
 ## Watch the first months
 
-Stock filled before 1 October 2027 carries no deposit under provisional guidance. If you work out deposits from total purchases during the changeover, you'll invent a shortfall that doesn't exist.
+Stock filled before 1 October 2027 carries no deposit under provisional guidance. If you work out deposits from total purchases during the changeover, it'll look as though you have a shortfall when you don't.
 
 Our [free Excel template](/deposit-reconciliation-template/) uses this method.

@@ -1,4 +1,5 @@
-import { SECTORS, YESNO, BUDGETS, INVOICES, STATUSES } from '../../src/data/options.mjs';
+import { SECTORS, YESNO, INVOICES, STATUSES } from '../../src/data/options.mjs';
+import { TERMS } from '../../src/lib/pricing.mjs';
 const ids = (list) => list.map(([v]) => v);
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max + 1);
 const EMAIL = /^[^\s@<>"(),:;]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
@@ -39,8 +40,8 @@ export function validateLead(b) {
   if (c === '') v.containers = null;
   else if (!/^\d+$/.test(c) || Number(c) > 1000000) errors.containers = 'Enter a whole number, or leave this blank.';
   else v.containers = Number(c);
-  choice('invoices', INVOICES); choice('pilot', YESNO); choice('wouldPay', YESNO); choice('budget', BUDGETS);
-  if (b.consent !== true) errors.consent = 'Tick the box so we can contact you about early access.';
+  choice('term', TERMS.map((t) => [t.id]), true, 'Choose how long you want to commit for.'); choice('invoices', INVOICES); choice('wouldPay', YESNO);
+  if (b.consent !== true) errors.consent = 'Tick the box so we can contact you about your early bird price.';
   return { errors, value: v, ok: Object.keys(errors).length === 0 };
 }
 

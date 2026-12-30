@@ -1,0 +1,26 @@
+/* The offer, in one place. The site, the form, the emails and the dashboard all read from here.
+   Change LIVE prices or EARLY_BIRD below and every page follows. */
+export const OFFER = 'early-bird-v1';   // saved with each registration. Change it if prices change, so earlier quotes stay traceable
+export const EARLY_BIRD = 0.25;         // minimum discount off the live price for the same length
+export const TERMS = [
+  { id: '1', months: 1, name: 'Month by month', short: 'Monthly' },
+  { id: '6', months: 6, name: '6 months', short: '6 months' },
+  { id: '12', months: 12, name: '12 months', short: '12 months' },
+  { id: '24', months: 24, name: '24 months', short: '24 months' },
+];
+export const TIERS = [
+  { id: 'essential', name: 'Essential', sites: '1 site', min: 1, max: 1, live: { 1: 29, 6: 27, 12: 26, 24: 23 }, fit: 'For a single venue.' },
+  { id: 'business', name: 'Business', sites: '2 to 5 sites', min: 2, max: 5, live: { 1: 99, 6: 94, 12: 89, 24: 79 }, fit: 'For small groups.' },
+  { id: 'professional', name: 'Professional', sites: '6 to 25 sites', min: 6, max: 25, live: { 1: 249, 6: 237, 12: 224, 24: 199 }, fit: 'For groups with a central finance team.' },
+];
+export const LARGE = { id: 'enterprise', name: 'More than 25 sites', from: 499 };
+export const tierFor = (n) => TIERS.find((t) => n >= t.min && n <= t.max) || null;
+export const termFor = (id) => TERMS.find((t) => t.id === String(id)) || null;
+/** Whole pounds, always rounded down, so the discount is never smaller than advertised. */
+export const early = (live) => Math.floor(live * (1 - EARLY_BIRD) + 1e-9);
+export function quote(locations, termId) {
+  const term = termFor(termId); if (!term || !(locations >= 1)) return null;
+  const tier = tierFor(locations); if (!tier) return { tier: LARGE.id, tierName: LARGE.name, term: term.id, months: term.months, custom: true };
+  const live = tier.live[term.id], monthly = early(live);
+  return { tier: tier.id, tierName: tier.name, term: term.id, months: term.months, monthly, live, total: monthly * term.months, saving: (live - monthly) * term.months, custom: false };
+}

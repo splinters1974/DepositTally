@@ -13,7 +13,7 @@ const H = 'https://example.test'; const ctx = { deploy: { context: 'deploy-previ
 const PW = 'unit-test-only-' + Math.random().toString(36).slice(2);
 let server, dir;
 const post = (body, headers = {}, method = 'POST', path = '/api/submit') => new Request(H + path, { method, headers: { origin: H, 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
-const lead = { form: 'waitlist', elapsed: 9000, firstName: 'Test', lastName: 'Person', company: 'Example Hotels', email: 'Test.Person@example.com', sector: 'hotels', locations: '12', containers: '1,500', pilot: 'yes', wouldPay: 'possibly', budget: '100-250', consent: true, attribution: { utm_source: 'linkedin', junk: 'x', utm_term: 'a@b.com' } };
+const lead = { form: 'waitlist', elapsed: 9000, firstName: 'Test', lastName: 'Person', company: 'Example Hotels', email: 'Test.Person@example.com', sector: 'hotels', locations: '12', containers: '1,500', term: '24', wouldPay: 'possibly', quote: { monthly: 1 }, consent: true, attribution: { utm_source: 'linkedin', junk: 'x', utm_term: 'a@b.com' } };
 before(async () => {
   dir = await mkdtemp(join(tmpdir(), 'dt-')); server = new BlobsServer({ directory: dir, token: 't' }); const { port } = await server.start();
   const edgeURL = `http://localhost:${port}`; process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ edgeURL, uncachedEdgeURL: edgeURL, siteID: 's', token: 't' })).toString('base64');
@@ -25,8 +25,8 @@ test('rejects wrong origin, bots and bad data without storing', async () => {
   assert.equal((await submit(new Request(H + '/api/submit'), ctx)).status, 405);
   assert.equal((await submit(post({ ...lead, website: 'spam' }), ctx)).status, 422);
   assert.equal((await submit(post({ ...lead, elapsed: 100 }), ctx)).status, 422);
-  const r = await submit(post({ ...lead, email: 'nope', locations: '0', consent: false, sector: 'made-up' }), ctx);
-  assert.equal(r.status, 422); assert.deepEqual(Object.keys((await r.json()).fields).sort(), ['consent', 'email', 'locations', 'sector']);
+  const r = await submit(post({ ...lead, email: 'nope', locations: '0', consent: false, sector: 'made-up', term: '99' }), ctx);
+  assert.equal(r.status, 422); assert.deepEqual(Object.keys((await r.json()).fields).sort(), ['consent', 'email', 'locations', 'sector', 'term']);
   assert.equal((await readAll(leadStore(ctx), 'lead/')).length, 0);
 });
 test('stores a lead once, and a repeat gives the same reply', async () => {
@@ -34,6 +34,7 @@ test('stores a lead once, and a repeat gives the same reply', async () => {
   assert.equal(await a.text(), await b.text());
   const all = await readAll(leadStore(ctx), 'lead/'); assert.equal(all.length, 1);
   assert.equal(all[0].company, 'Example Hotels'); assert.equal(all[0].repeats, 1); assert.equal(all[0].locations, 12); assert.equal(all[0].containers, 1500);
+  assert.equal(all[0].quote.monthly, 149, 'price comes from the server, not the browser'); assert.equal(all[0].quote.live, 199); assert.equal(all[0].offer, 'early-bird-v1');
   assert.deepEqual(all[0].attribution, { utm_source: 'linkedin' });
 });
 test('production is closed until an operator is confirmed', async () => { assert.equal((await submit(post(lead), { deploy: { context: 'production' } })).status, 503);

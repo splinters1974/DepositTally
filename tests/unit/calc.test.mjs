@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { exposure, roi, parseField, parseAll, EXPOSURE_DEFAULTS, money } from '../../src/lib/calc.mjs';
 import { sites, totals } from '../../src/data/concept.mjs';
-import { planFor } from '../../src/data/site.mjs';
+import { quote, tierFor, TIERS, TERMS, early, EARLY_BIRD } from '../../src/lib/pricing.mjs';
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`);
 
 test('brief example: 20 sites, 5,000 containers, 10% unrecovered', () => {
@@ -51,7 +51,14 @@ test('concept dashboard adds up', () => {
   near(totals.paid, totals.back + totals.pending + totals.unexplained);
   for (const s of sites) assert.ok(s.gap >= 0);
 });
-test('plan bands have no holes', () => {
-  assert.deepEqual([1, 2, 5, 6, 25, 26, 900].map((n) => planFor(n).id), ['essential', 'business', 'business', 'professional', 'professional', 'enterprise', 'enterprise']);
+test('plan bands have no holes', () => { assert.deepEqual([1, 2, 5, 6, 25].map((n) => tierFor(n).id), ['essential', 'business', 'business', 'professional', 'professional']); assert.equal(tierFor(26), null); });
+test('every early bird price is at least 25% off, and longer always costs less', () => {
+  assert.equal(EARLY_BIRD, 0.25);
+  for (const p of TIERS) { let lastLive = Infinity, lastEarly = Infinity; for (const t of TERMS) { const l = p.live[t.id], e = early(l); assert.ok(e <= l * 0.75, `${p.id} ${t.id}`); assert.ok(l < lastLive && e < lastEarly, `${p.id} ${t.id} is not cheaper`); lastLive = l; lastEarly = e; } }
+});
+test('quotes, worked by hand', () => {
+  // Business, 12 months: live 89, 75% = 66.75, rounded down 66. 66*12 = 792. (89-66)*12 = 276
+  assert.deepEqual(quote(4, '12'), { tier: 'business', tierName: 'Business', term: '12', months: 12, monthly: 66, live: 89, total: 792, saving: 276, custom: false });
+  assert.equal(quote(25, '24').monthly, 149); assert.equal(quote(26, '24').custom, true); assert.equal(quote(3, '9'), null); assert.equal(quote(0, '12'), null);
 });
 test('money formatting', () => { assert.equal(money(24000), '£24,000'); assert.equal(money(0.2), '£0.20'); assert.equal(money(-888), '-£888'); });

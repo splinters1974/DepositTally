@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 title: How wholesalers and hospitality groups may work together under DRS
 description: What wholesalers must do under the Deposit Return Scheme, what hospitality customers should ask for, and how invoices, credits and collections could work.
-lead: The deposit passes from wholesaler to venue on every delivery. A short conversation now will save both finance teams a lot of emails later.
+lead: Every delivery will carry a deposit from the wholesaler to the venue. If both finance teams agree how it'll be shown and queried now, there'll be fewer arguments after launch.
 date: "2026-12-29"
 sources: [wholesale, hospitality, transition]
 order: 5
@@ -34,4 +34,4 @@ Ask early. Suppliers are changing their systems now, and it's easier to add a fi
 
 Possibly. Official guidance says some suppliers or wholesalers may collect when they deliver, and that arrangements would be negotiated with Exchange for Change's appointed partners. Waste rules differ by nation. More guidance is due in early 2027.
 
-If you do agree it, settle three things first: who counts, whose count is final, and who gets the money. A signed handover note with a bag count is worth more than a good relationship when the numbers don't match.
+If you do agree it, settle three things first: who counts, whose count is final, and who gets the money. Get a signed handover note with the number of bags on it every time.
