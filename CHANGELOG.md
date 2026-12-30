@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 - 30 December 2026
+
+- New compact layout for phones: smaller type, tighter spacing, no sideways swiping. Pages are roughly a quarter to two fifths shorter
+- Prices, site results and quiz answers sit side by side on phones
+- Shorter footer. Repeated photos and buttons dropped on phones only
+
 ## 0.3.1 - 30 December 2026
 
 - Professional now covers 10 sites, with a small charge for each extra site up to 25. The form, emails and dashboard use the new prices
