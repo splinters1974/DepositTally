@@ -2,7 +2,7 @@
 import { chromium } from 'playwright-core'; import { readFile, writeFile } from 'node:fs/promises'; import { pathToFileURL } from 'node:url'; import { resolve } from 'node:path';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome' });
 const font = (await readFile('node_modules/@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2')).toString('base64');
-const photo = (await readFile('public/img/hero-1488.webp')).toString('base64');
+const photo = (await readFile('public/img/hero-1672.webp')).toString('base64');
 const css = `@font-face{font-family:M;src:url(data:font/woff2;base64,${font});font-weight:1 1000}*{box-sizing:border-box;margin:0}body{font-family:M;background:#13263F;color:#fff}.bar{display:flex;overflow:hidden}.bar i{display:block}.a{background:#037874}.b{background:#8FD6CE}.c{background:repeating-linear-gradient(135deg,#fff 0 4px,transparent 4px 10px);box-shadow:inset 0 0 0 3px #fff}`;
 const logo = await readFile('brand/logo/deposittally-horizontal-on-dark.svg', 'utf8');
 async function shot(file, w, h, html, extra = '') { const p = await browser.newPage({ viewport: { width: w, height: h } }); await p.setContent(`<style>${css}${extra}</style>${html}`); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: file, omitBackground: true }); await p.close(); }

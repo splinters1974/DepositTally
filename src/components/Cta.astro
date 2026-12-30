@@ -8,4 +8,4 @@ const dt = heads[Astro.url.pathname] || 'Reserve a price before we open';
 const [dp, da] = closing[Astro.url.pathname] || ['desk', 'Someone going through figures beside a stack of 20p coins'];
 const { title = dt, text = 'We plan to open before the scheme starts on 1 October 2027. Register before then and your first subscription will cost at least 25% less than the live price.', photo = dp, alt = da } = Astro.props;
 ---
-<section class="beside dark"><div class="beside-text"><h2>{title}</h2><p class="lead">{text}</p><div class="actions"><a class="btn btn-main" href="/join/">Reserve my early bird price</a><a class="btn btn-line" href="/deposit-exposure-calculator/">Calculate your exposure</a></div></div><Photo name={photo} alt={alt} pos="50% 25%" /></section>
+<section class="beside dark"><div class="beside-text"><h2>{title}</h2><p class="lead">{text}</p><div class="actions"><a class="btn btn-main" href="/join/">Reserve my early bird price</a><a class="btn btn-line" href="/deposit-exposure-calculator/">Calculate your exposure</a></div></div><Photo name={photo} alt={alt} pos={photo === 'desk' ? '100% 50%' : '50% 25%'} /></section>

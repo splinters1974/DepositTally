@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 - 30 December 2026
+
+- Six photos now show their drinks labels, at the owner's request
+- Dark-background logo uses the colours in the owner's own version
+
 ## 0.4.0 - 30 December 2026
 
 New brand, taken from the owner's logo.

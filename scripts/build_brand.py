@@ -2,7 +2,7 @@
 import json, os
 L=json.load(open('brand/logo/lettering.json'))
 NAVY,TEAL,GOLD='#13263F','#037874','#E29E2C'          # sampled from brand/logo/source.png
-WHITE,AQUA,GOLD_LT='#FFFFFF','#45C4B8','#E9AC40'       # the same colours, lifted for dark backgrounds
+WHITE,AQUA,GOLD_LT='#FFFFFF','#22D5C8','#FCC148'       # sampled from the owner's dark-background logo
 def mark(n,t,g): return (f'<path fill="{n}" fill-rule="evenodd" d="M0 0H179A180.5 180.5 0 0 1 179 361H0ZM0 104.5 269 55V191.5L91 295 0 253Z"/>'
   f'<path fill="{t}" d="M0 194.5 75 177.5V288L0 253ZM90 150.5 164 134.5V252.5L90 295ZM179 93 253.5 78V201L179 243.5Z"/><path fill="{g}" d="M0 253 90 295 354.5 140.5 91.5 361Z"/>')
 def full(n,t,g): return mark(n,t,g)+f'<path fill="{n}" d="{L["deposit"]}"/><path fill="{t}" d="{L["tally"]}"/>'
