@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 - 30 December 2026
+
+- Photos of plain cans and bottles removed. Labelled photos replace them, and the pub photo is cropped so its fridge is out of view
+
 ## 0.4.1 - 30 December 2026
 
 - Six photos now show their drinks labels, at the owner's request
