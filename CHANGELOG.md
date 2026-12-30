@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 - 30 December 2026
+
+- Pages held still left to right on iPhones. Hidden items no longer sit off the side of the screen, and the tests check for that
+
 ## 0.3.2 - 30 December 2026
 
 - New compact layout for phones: smaller type, tighter spacing, no sideways swiping. Pages are roughly a quarter to two fifths shorter
