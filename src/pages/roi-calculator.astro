@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro'; import Head from '../components/Head.a
       <Num id="deposits" label="Deposits you bear in a year" hint="The exposure calculator can work this out." value={D.deposits} unit="£" mode="decimal" />
       <Num id="unrecovered" label="Share currently not recovered" value={D.unrecovered} unit="%" after mode="decimal" />
       <Num id="improvement" label="Improvement you think better tracking could make" hint="In percentage points of all deposits. Going from 10% unrecovered to 8% is an improvement of 2." value={D.improvement} unit="%" after mode="decimal" />
-      <Num id="monthly" label="Monthly subscription" hint="Live prices run from £23 to £249 for up to 25 sites. Early bird prices run from £17 to £186." value={D.monthly} unit="£" mode="decimal" />
+      <Num id="monthly" label="Monthly subscription" hint="Live prices run from £23 to £474 for up to 25 sites. Early bird prices run from £17 to £355." value={D.monthly} unit="£" mode="decimal" />
       <button class="btn btn-line" type="reset">Reset to the example</button>
     </form>
     <div class="out"><h2 style="font-size:1.25rem">Your illustration</h2><p data-status hidden role="status">Fix the highlighted answers to see your results.</p>

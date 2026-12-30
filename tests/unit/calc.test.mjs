@@ -59,6 +59,8 @@ test('every early bird price is at least 25% off, and longer always costs less',
 test('quotes, worked by hand', () => {
   // Business, 12 months: live 89, 75% = 66.75, rounded down 66. 66*12 = 792. (89-66)*12 = 276
   assert.deepEqual(quote(4, '12'), { tier: 'business', tierName: 'Business', term: '12', months: 12, monthly: 66, live: 89, total: 792, saving: 276, custom: false });
-  assert.equal(quote(25, '24').monthly, 149); assert.equal(quote(26, '24').custom, true); assert.equal(quote(3, '9'), null); assert.equal(quote(0, '12'), null);
+  assert.equal(quote(10, '24').monthly, 149); assert.equal(quote(11, '1').live, 264); assert.equal(quote(15, '1').live, 324); assert.equal(quote(25, '1').live, 474); assert.equal(quote(25, '1').monthly, 355); assert.equal(quote(25, '12').live, 419); assert.equal(quote(25, '12').monthly, 314);
+  for (const t of TERMS) for (let n = 2; n <= 25; n++) { const a = quote(n - 1, t.id), b = quote(n, t.id); assert.ok(b.live >= a.live, `${n} sites cost less than ${n - 1}`); assert.ok(b.monthly <= b.live * 0.75); }
+  assert.ok(quote(25, '1').live < 499); assert.equal(quote(26, '24').custom, true); assert.equal(quote(3, '9'), null); assert.equal(quote(0, '12'), null);
 });
 test('money formatting', () => { assert.equal(money(24000), '£24,000'); assert.equal(money(0.2), '£0.20'); assert.equal(money(-888), '-£888'); });

@@ -34,7 +34,7 @@ test('stores a lead once, and a repeat gives the same reply', async () => {
   assert.equal(await a.text(), await b.text());
   const all = await readAll(leadStore(ctx), 'lead/'); assert.equal(all.length, 1);
   assert.equal(all[0].company, 'Example Hotels'); assert.equal(all[0].repeats, 1); assert.equal(all[0].locations, 12); assert.equal(all[0].containers, 1500);
-  assert.equal(all[0].quote.monthly, 149, 'price comes from the server, not the browser'); assert.equal(all[0].quote.live, 199); assert.equal(all[0].offer, 'early-bird-v1');
+  assert.equal(all[0].quote.monthly, 167, 'price comes from the server, not the browser'); assert.equal(all[0].quote.live, 223); assert.equal(all[0].offer, 'early-bird-v2');
   assert.deepEqual(all[0].attribution, { utm_source: 'linkedin' });
 });
 test('production is closed until an operator is confirmed', async () => { assert.equal((await submit(post(lead), { deploy: { context: 'production' } })).status, 503);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 30 December 2026
+
+- Professional now covers 10 sites, with a small charge for each extra site up to 25. The form, emails and dashboard use the new prices
+
 ## 0.3.0 - 30 December 2026
 
 Early bird offer.
