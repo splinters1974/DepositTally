@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'; import Photo from '../components/Photo.astro'; import Concept from '../components/Concept.astro'; import Offer from '../components/Offer.astro'; import Process from '../components/Process.astro'; import Venues from '../components/Venues.astro';
 import { faqs } from '../data/faqs.mjs'; import { exposure, EXPOSURE_DEFAULTS as D, money, count } from '../lib/calc.mjs';
 const total = money(exposure(D).annualUnrecovered);
+import { payback, perDay, PAYBACK_DEFAULTS } from '../lib/payback.mjs'; const P = payback({ ...PAYBACK_DEFAULTS, locations: D.locations, containers: D.containers, unrecovered: D.unrecovered });
 ---
 <Base over title="DepositTally: deposit reconciliation for hospitality groups" description="The Deposit Return Scheme starts in October 2027. DepositTally tracks deposits and reconciles reimbursements across your sites. Reserve an early bird price before it opens.">
   <section class="hero dark"><Photo name="hero" tall="hero-tall" sizes="100vw" eager />
@@ -10,9 +11,9 @@ const total = money(exposure(D).annualUnrecovered);
 
   <section class="saying sage"><form id="saying" class="saying-text" novalidate aria-labelledby="saying-h"><h2 id="saying-h" >20p doesn’t sound like much until you multiply it by your sites. Change the numbers to match yours.</h2>
     <p class="big">We run <input name="locations" aria-label="Number of sites" inputmode="numeric" autocomplete="off" value={D.locations} style="--n:2" /> sites. Each one buys <input name="containers" aria-label="Cans and plastic bottles per site, per month" inputmode="numeric" autocomplete="off" value={count(D.containers)} style="--n:5" /> cans and plastic bottles a month. If <input name="unrecovered" aria-label="Percentage of deposits that never come back" inputmode="decimal" autocomplete="off" value={D.unrecovered} style="--n:2" />% of the deposits never come back, we’re out by</p>
-    <output aria-live="polite">{total}</output><p class="big">a year.</p><p class="err" role="alert"></p>
+    <output aria-live="polite">{total}</output><p class="big">a year.</p><p class="cover" data-cover>At {money(P.monthly)} a month, DepositTally would cover its cost if each site got back <b>{perDay(P.perSiteDay)}</b> more containers a day.</p><p class="err" role="alert"></p>
     <p class="small" style="max-width:56ch">We’ve started with a high-volume group that carries every deposit itself, and we picked 10% as an example because nobody has real figures yet. Leave out glass and draught, which carry no deposit.</p>
-    <p style="margin:0"><a id="saying-more" href="/deposit-exposure-calculator/" style="color:inherit;font-weight:620">See the full calculation</a></p></form>
+    <p style="margin:0"><a id="saying-more" href="/deposit-exposure-calculator/" style="color:inherit;font-weight:620;margin-right:18px">See the full calculation</a> <a id="saying-pay" href="/roi-calculator/" style="color:inherit;font-weight:620">Would it pay for itself?</a></p></form>
     <Photo name="count" sizes="(min-width: 1000px) 40vw, 100vw" /></section>
 
   <section class="beside"><Photo name="sorting" /><div class="beside-text"><h2>The money goes out through your supplier and comes back through the scheme</h2><p class="lead">You pay the deposit on your drinks invoice. To get it back, your sites have to keep the empties, bag them and hand them over, and the scheme then pays you separately. Most finance systems weren’t set up to match those two things, so here’s how DepositTally does it each month.</p><Process /></div></section>

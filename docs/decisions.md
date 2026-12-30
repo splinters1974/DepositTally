@@ -26,7 +26,10 @@
 | No limit on places | A made-up limit would be misleading. The offer closes on the day the product opens |
 | The site says the product isn't open yet | It isn't, and saying otherwise would be misleading |
 | Every page rewritten against the owner's no-AI-slop rules | Owner's request. The browser tests now fail on the commonest tells |
-| Professional is £249 for up to 10 sites, then £15 a month for each extra site (£14, £13 and £12 for 6, 12 and 24 months) | Agreed by the owner. At a flat £249, 25 sites paid about £10 each and the price jumped to £499 at 26 |
+| Large Group is £249 for up to 10 sites, then £15 a month for each extra site (£14, £13 and £12 for 6, 12 and 24 months) | Agreed by the owner. At a flat £249, 25 sites paid about £10 each and the price jumped to £499 at 26 |
 | Brand follows `DepositTally_Logo_Light_Background.png` | The newest of six logo files in the owner's folder, and the same as option 1 on the colour sheet |
 | Light-on-dark logo | Colours taken from `DepositTally_Logo_Dark_Navy_Background.png` |
 | Drinks labels shown in photos | Owner's request. Earlier crops hid them |
+| Plans renamed Single Site, Small Group, Large Group and Enterprise | Owner's decision. The old names didn't say who each plan was for |
+| Payback calculator leads with containers a day to break even, and says no when it doesn't pay | There are no customer results, so "pays back quickly" can't be claimed. Break-even only needs our price and the 20p deposit |
+| Single Site stays on sale but isn't promoted | At example volumes a single pub wouldn't cover the cost. The site points low-volume venues to the free spreadsheet |

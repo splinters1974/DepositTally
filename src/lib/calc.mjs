@@ -1,6 +1,5 @@
 /* Pure calculation functions. No rounding happens here: round only for display. */
 export const EXPOSURE_DEFAULTS = { locations: 20, containers: 5000, deposit: 0.2, borne: 100, unrecovered: 10 };
-export const ROI_DEFAULTS = { deposits: 240000, unrecovered: 10, improvement: 2, monthly: 249 };
 
 export const LIMITS = {
   locations: { min: 0, max: 10000, integer: true, label: 'Number of locations' },
@@ -8,9 +7,7 @@ export const LIMITS = {
   deposit: { min: 0, max: 1, label: 'Deposit value' },
   borne: { min: 0, max: 100, label: 'Share of deposits you bear' },
   unrecovered: { min: 0, max: 100, label: 'Unrecovered deposits' },
-  deposits: { min: 0, max: 1000000000, label: 'Annual deposits you bear' },
-  improvement: { min: 0, max: 100, label: 'Improvement in recovery' },
-  monthly: { min: 0, max: 100000, label: 'Monthly subscription' },
+  found: { min: 0, max: 100, label: 'Share recovered' },
 };
 
 /** Parse one field. Returns { value } or { error }. */
@@ -49,26 +46,6 @@ export function exposure({ locations, containers, deposit, borne, unrecovered })
     annualBorne,
     monthlyUnrecovered: annualUnrecovered / 12,
     annualUnrecovered,
-  };
-}
-
-/** improvement is in percentage points of deposits, and cannot exceed what is currently unrecovered. */
-export function roi({ deposits, unrecovered, improvement, monthly }) {
-  const applied = Math.min(improvement, unrecovered);
-  const additional = deposits * (applied / 100);
-  const annualCost = monthly * 12;
-  const net = additional - annualCost;
-  return {
-    capped: improvement > unrecovered,
-    applied,
-    currentShortfall: deposits * (unrecovered / 100),
-    additional,
-    annualCost,
-    net,
-    returnPct: annualCost > 0 ? (net / annualCost) * 100 : null,
-    breakEvenAmount: annualCost,
-    breakEvenPoints: deposits > 0 ? (annualCost / deposits) * 100 : null,
-    breakEvenPossible: deposits * (unrecovered / 100) >= annualCost,
   };
 }
 

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exposure, roi, parseField, parseAll, EXPOSURE_DEFAULTS, money } from '../../src/lib/calc.mjs';
+import { exposure, parseField, parseAll, EXPOSURE_DEFAULTS, money } from '../../src/lib/calc.mjs';
 import { sites, totals } from '../../src/data/concept.mjs';
+import { payback, perDay, verdict, PAYBACK_DEFAULTS } from '../../src/lib/payback.mjs';
 import { quote, tierFor, TIERS, TERMS, early, EARLY_BIRD } from '../../src/lib/pricing.mjs';
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`);
 
@@ -33,32 +34,29 @@ test('invalid input is rejected', () => {
   assert.ok(parseField('unrecovered', '101').error);
   assert.equal(parseAll(['locations', 'deposit'], { locations: 'x', deposit: '.2' }).ok, false);
 });
-test('ROI hand-worked: £240,000, 10%, 2 points, £249', () => {
-  // 240,000*2% = 4,800; 249*12 = 2,988; net 1,812; 1,812/2,988 = 60.643%; break-even 2,988/240,000 = 1.245 points
-  const r = roi({ deposits: 240000, unrecovered: 10, improvement: 2, monthly: 249 });
-  near(r.additional, 4800); near(r.annualCost, 2988); near(r.net, 1812);
-  assert.equal(r.returnPct.toFixed(3), '60.643'); near(r.breakEvenPoints, 1.245);
+test('payback, worked by hand', () => {
+  // 15 hotels, 3,000 each: 540,000 containers = £108,000. 10% = £10,800, half = £5,400. £216*12 = £2,592. Net £2,808. Live £289*12 = £3,468, net £1,932
+  const r = payback(PAYBACK_DEFAULTS); near(r.deposits, 108000); near(r.lost, 10800); near(r.recovered, 5400); near(r.cost, 2592); near(r.net, 2808); near(r.netLive, 1932); near(r.shareNeeded, 2.4);
+  near(r.perSiteDay, 2592 / 0.2 / 15 / 365); assert.equal(perDay(r.perSiteDay), '2.4'); assert.match(verdict(r), /pay for itself, at both/);
 });
-test('ROI can be negative and caps improvement at the shortfall', () => {
-  const r = roi({ deposits: 10000, unrecovered: 3, improvement: 8, monthly: 99 });
-  assert.equal(r.capped, true); near(r.additional, 300); near(r.net, -888); assert.equal(r.breakEvenPossible, false);
-});
-test('ROI handles free subscription and zero deposits', () => {
-  assert.equal(roi({ deposits: 1, unrecovered: 1, improvement: 1, monthly: 0 }).returnPct, null);
-  assert.equal(roi({ deposits: 0, unrecovered: 1, improvement: 1, monthly: 29 }).breakEvenPoints, null);
+test('payback is honest when it does not pay', () => {
+  const pubs = payback({ ...PAYBACK_DEFAULTS, containers: 1200 }); near(pubs.net, 2160 - 2592); assert.match(verdict(pubs), /wouldn.t pay/);
+  const one = payback({ ...PAYBACK_DEFAULTS, locations: 1, containers: 500 }); assert.equal(one.possible, false); assert.match(verdict(one), /free spreadsheet/);
+  const thin = payback({ ...PAYBACK_DEFAULTS, containers: 1700 }); assert.ok(thin.net > 0 && thin.netLive < 0); assert.match(verdict(thin), /not at the live price/);
+  assert.equal(payback({ ...PAYBACK_DEFAULTS, containers: 0 }).shareNeeded, null); assert.equal(payback({ ...PAYBACK_DEFAULTS, locations: 40 }).custom, true); assert.equal(payback({ ...PAYBACK_DEFAULTS, locations: 0 }), null); assert.equal(perDay(2.01), '2.1');
 });
 test('concept dashboard adds up', () => {
   near(totals.paid, totals.back + totals.pending + totals.unexplained);
   for (const s of sites) assert.ok(s.gap >= 0);
 });
-test('plan bands have no holes', () => { assert.deepEqual([1, 2, 5, 6, 25].map((n) => tierFor(n).id), ['essential', 'business', 'business', 'professional', 'professional']); assert.equal(tierFor(26), null); });
+test('plan bands have no holes', () => { assert.deepEqual([1, 2, 5, 6, 25].map((n) => tierFor(n).id), ['single', 'small', 'small', 'large', 'large']); assert.equal(tierFor(26), null); });
 test('every early bird price is at least 25% off, and longer always costs less', () => {
   assert.equal(EARLY_BIRD, 0.25);
   for (const p of TIERS) { let lastLive = Infinity, lastEarly = Infinity; for (const t of TERMS) { const l = p.live[t.id], e = early(l); assert.ok(e <= l * 0.75, `${p.id} ${t.id}`); assert.ok(l < lastLive && e < lastEarly, `${p.id} ${t.id} is not cheaper`); lastLive = l; lastEarly = e; } }
 });
 test('quotes, worked by hand', () => {
-  // Business, 12 months: live 89, 75% = 66.75, rounded down 66. 66*12 = 792. (89-66)*12 = 276
-  assert.deepEqual(quote(4, '12'), { tier: 'business', tierName: 'Business', term: '12', months: 12, monthly: 66, live: 89, total: 792, saving: 276, custom: false });
+  // Small Group, 12 months: live 89, 75% = 66.75, rounded down 66. 66*12 = 792. (89-66)*12 = 276
+  assert.deepEqual(quote(4, '12'), { tier: 'small', tierName: 'Small Group', term: '12', months: 12, monthly: 66, live: 89, total: 792, saving: 276, custom: false });
   assert.equal(quote(10, '24').monthly, 149); assert.equal(quote(11, '1').live, 264); assert.equal(quote(15, '1').live, 324); assert.equal(quote(25, '1').live, 474); assert.equal(quote(25, '1').monthly, 355); assert.equal(quote(25, '12').live, 419); assert.equal(quote(25, '12').monthly, 314);
   for (const t of TERMS) for (let n = 2; n <= 25; n++) { const a = quote(n - 1, t.id), b = quote(n, t.id); assert.ok(b.live >= a.live, `${n} sites cost less than ${n - 1}`); assert.ok(b.monthly <= b.live * 0.75); }
   assert.ok(quote(25, '1').live < 499); assert.equal(quote(26, '24').custom, true); assert.equal(quote(3, '9'), null); assert.equal(quote(0, '12'), null);

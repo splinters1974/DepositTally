@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 - 30 December 2026
+
+- Plans renamed: Single Site, Small Group, Large Group and Enterprise
+- New payback calculator on its own page and on pricing. It works out the plan and price, and shows what each site has to recover to cover the cost
+- Homepage shows the break-even beside the exposure figure. Payback added to the main menu
+- Low-volume venues are pointed to the free spreadsheet
+
 ## 0.5.0 - 30 December 2026
 
 - All 25 of the owner's new photos in use. The twelve originals replaced, thirteen added

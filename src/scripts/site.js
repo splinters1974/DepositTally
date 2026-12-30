@@ -1,7 +1,7 @@
 import { consent, startAnalytics, stopAnalytics, track } from './track.js';
 const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
 const toggle = (open) => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.querySelector('span').textContent = open ? 'Close' : 'Menu'; btn.closest('header').classList.toggle('is-open', open); document.body.style.overflow = open ? 'hidden' : ''; };
-matchMedia('(min-width: 1061px)').addEventListener('change', (e) => e.matches && toggle(false));
+matchMedia('(min-width: 1240px)').addEventListener('change', (e) => e.matches && toggle(false));
 btn.addEventListener('click', () => toggle(!nav.classList.contains('open')));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); btn.focus(); } });
 

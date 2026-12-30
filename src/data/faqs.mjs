@@ -1,3 +1,5 @@
+import { TIERS, early } from '../lib/pricing.mjs';
+const single = early(TIERS[0].live[12]);
 export const faqs = [
   { home: true, q: 'When can I start using DepositTally?', a: "We plan to open before the scheme starts on 1 October 2027. It isn’t open yet. If you register now, we’ll hold an early bird price and email you as soon as you can subscribe." },
   { home: true, q: 'Are you the official scheme operator?', a: "No. Exchange for Change runs the scheme. We’re independent. We won’t collect containers, hold deposit money or register you for the scheme." },
@@ -11,6 +13,7 @@ export const faqs = [
   { q: 'Is there VAT on the deposit?', a: 'HMRC plans for businesses in the supply chain not to account for VAT on the deposit, with the scheme administrator dealing with VAT on deposits that are never refunded. This needs the Finance Bill 2026-27 to pass, so check with your adviser.' },
   { q: 'What data does DepositTally need?', a: "What you bought, what you returned and what you were paid. Supplier invoices cover the first, but the deposit may not be shown separately, so ask your suppliers for it by product and quantity." },
   { home: true, q: 'How does the early bird price work?', a: "Register before we open and we’ll hold a price at least 25% below the live price for the same plan and length. You keep it for your first term, whether that’s one month or 24, and pay the live price after that." },
+  { home: true, q: 'Is it worth it for a single site?', a: `Only if you get through a lot of cans and plastic bottles. At £${single} a month, one site would need to get back about ${Math.ceil(single / 0.2)} more containers a month to cover the cost. If that sounds like a lot, use our free spreadsheet instead.` },
   { q: 'Am I committing to anything by registering?', a: "No. There’s nothing to pay and it isn’t an order. When we open, you’ll have 30 days to take up your price. If you don’t, the offer lapses." },
   { q: 'What if you don’t open, or the scheme is delayed?', a: "You won’t have paid anything. If our plans change we’ll tell you, and if we decide not to open we’ll delete your details." },
 ];

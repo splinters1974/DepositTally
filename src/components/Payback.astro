@@ -1,0 +1,26 @@
+---
+import Num from './Num.astro'; import { TERMS } from '../lib/pricing.mjs'; import { VENUES, PAYBACK_DEFAULTS as D, payback, perDay, verdict } from '../lib/payback.mjs'; import { money, count, pct } from '../lib/calc.mjs';
+const { heading = 'h2', dock = false } = Astro.props; const r = payback(D); const H = heading;
+---
+<div class="calc" data-payback>
+  <form novalidate aria-label="Payback calculator">
+    <fieldset><legend class="legend">What do you run?</legend><div class="opts two">{VENUES.map(([id, t, n]) => <label class="opt"><input type="radio" name="venue" value={id} data-n={n} checked={id === 'hotel'} /><span>{t}</span></label>)}</div></fieldset>
+    <Num id="locations" label="How many sites?" value={D.locations} />
+    <Num id="containers" label="Cans and plastic bottles each site buys in a month" hint="We've put in an example. Leave out glass, kegs, draught and cartons." value={count(D.containers)} />
+    <details data-assume><summary>Our assumptions, and how to change them</summary><div>
+      <Num id="unrecovered" label="Deposits you'd lose without checking" hint="Nobody knows this figure yet. Try a low one and a high one." value={D.unrecovered} unit="%" after mode="decimal" />
+      <Num id="found" label="How much of that DepositTally helps you get back" hint="This is a guess too. A bottle that went home with a guest can't be recovered." value={D.found} unit="%" after mode="decimal" />
+      <Num id="borne" label="Share of deposits you carry yourself" hint="Use less than 100% if you charge some of them on to customers." value={D.borne} unit="%" after mode="decimal" />
+      <div class="field"><label for="term">Subscription length</label><select id="term" name="term">{TERMS.map((t) => <option value={t.id} selected={t.id === '12'}>{t.name}</option>)}</select></div>
+    </div></details>
+    <button class="btn btn-line" type="reset">Reset to the example</button>
+  </form>
+  <div class="out"><H style="font-size:1.25rem">What it takes to cover the cost</H><p data-status hidden role="status">Fix the highlighted answers to see your results.</p>
+    <div data-results aria-live="polite"><p style="margin:0">Each site would need to get back</p><p class="need"><b data-out="need">{perDay(r.perSiteDay)}</b> more containers a day</p><p>That’s <span data-out="share">{pct(r.shareNeeded)}</span> of what you buy. <strong data-verdict>{verdict(r)}</strong></p>
+      <dl class="sum"><div><dt data-out="priceLabel">Early bird price, {r.tierName}</dt><dd data-out="price">{money(r.monthly)} a month</dd></div><div><dt>Deposits you’d pay in a year</dt><dd data-out="deposits">{money(r.deposits)}</dd></div><div><dt data-out="lostLabel">Lost if {pct(D.unrecovered)} never comes back</dt><dd data-out="lost">{money(r.lost)}</dd></div><div><dt data-out="recoveredLabel">Recovered if we help you find {pct(D.found)} of that</dt><dd data-out="recovered">{money(r.recovered)}</dd></div><div><dt>Subscription for a year</dt><dd data-out="cost">{money(r.cost)}</dd></div><div class="total"><dt data-out="netLabel">You’d be better off by, in a year</dt><dd data-out="net">{money(r.net)}</dd></div></dl>
+      <p class="small">At the live price of <span data-out="live">{money(r.live)}</span> a month, that becomes <span data-out="netLive">{money(r.netLive)}</span> a year.</p>
+      <div class="actions"><a class="btn btn-main" data-yes href="/join/">Reserve my early bird price</a><a class="btn btn-main" data-no href="/deposit-reconciliation-template/" hidden>Get the free spreadsheet</a></div>
+      <p class="small muted" style="margin:18px 0 0">An illustration using your numbers and our guesses. We have no customer results yet. Before VAT, and without counting staff time.</p></div></div>
+</div>
+{dock && <div class="dock" data-result-dock aria-hidden="true"><span>To break even,<br />per site, per day</span><b data-out="need">{perDay(r.perSiteDay)}</b></div>}
+<script>import '../scripts/payback.js';</script>
