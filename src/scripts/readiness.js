@@ -11,6 +11,6 @@ form.addEventListener('submit', (e) => {
   q('[data-areas]').replaceChildren(...r.areas.map((x) => { const li = el('li'); li.append(el('span', x.name), el('span', words[x.state], `state ${x.state}`)); return li; }));
   q('[data-actions]').replaceChildren(...r.actions.map((x) => { const li = el('li'); li.append(el('h3', x.title), el('p', x.detail)); return li; }));
   q('[data-notes]').replaceChildren(...(r.notes.length ? [Object.assign(el('h2', 'Where you operate'), { style: 'margin-top:48px' }), ...r.notes.flatMap((n) => [el('h3', n.nation), el('p', n.text)])] : []));
-  form.hidden = true; result.hidden = false; result.focus(); result.scrollIntoView({ block: 'start' }); track('readiness_check_complete', { areas_ready: r.ready });
+  form.hidden = true; result.hidden = false; document.querySelector('.form-side aside').hidden = true; result.focus(); result.scrollIntoView({ block: 'start' }); track('readiness_check_complete', { areas_ready: r.ready });
 });
-q('[data-again]').addEventListener('click', () => { result.hidden = true; form.hidden = false; form.querySelector('input').focus(); }); q('[data-print]').addEventListener('click', () => window.print());
+q('[data-again]').addEventListener('click', () => { result.hidden = true; form.hidden = false; document.querySelector('.form-side aside').hidden = false; form.querySelector('input').focus(); }); q('[data-print]').addEventListener('click', () => window.print());

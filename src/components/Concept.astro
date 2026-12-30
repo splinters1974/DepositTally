@@ -1,23 +1,15 @@
 ---
 import Bar from './Bar.astro';
-import { sites, totals, suppliers, months, exceptions } from '../data/concept.mjs';
-import { money, pct } from '../lib/calc.mjs';
+import { sites, totals, suppliers, months, exceptions } from '../data/concept.mjs'; import { money, pct } from '../lib/calc.mjs';
 const { full = false } = Astro.props;
 ---
-<figure style="margin:0"><div class="panel">
-  <div class="panel-top"><h2>Group deposit position, March</h2><span>Product concept with invented figures</span></div>
-  <div class="panel-body">
-    <div class="panel-title"><strong>{money(totals.paid)} paid in deposits</strong><span>{pct(totals.rate, 0)} reimbursed so far</span></div>
-    <Bar back={totals.back} way={totals.pending} gap={totals.unexplained} label={`Of ${money(totals.paid)} paid: ${money(totals.back)} reimbursed, ${money(totals.pending)} on its way, ${money(totals.unexplained)} to investigate`} />
-    <ul class="key"><li><i class="b-back"></i><span><b>{money(totals.back)}</b> reimbursed</span></li><li><i class="b-way"></i><span><b>{money(totals.pending)}</b> on its way</span></li><li><i class="b-gap"></i><span><b>{money(totals.unexplained)}</b> to investigate</span></li></ul>
-    <div class="panel-grid">
-      <div><h3 id={full ? 'sites-full' : 'sites'}>Site by site</h3><div class="scroll" tabindex="0" role="region" aria-labelledby={full ? 'sites-full' : 'sites'}><table><thead><tr><th>Site</th><th class="n">Paid</th><th>Position</th><th class="n">To investigate</th></tr></thead><tbody>{sites.map((s) => <tr><th scope="row">{s.name}</th><td class="n">{money(s.paid)}</td><td><Bar back={s.back} way={s.pending} gap={s.unexplained} label={`${pct(s.rate, 0)} reimbursed`} /></td><td class="n">{money(Math.round(s.unexplained))}</td></tr>)}</tbody></table></div></div>
-      <div><h3>Look at these first</h3><ul class="checks">{exceptions.map((e) => <li><b>{e.site}</b>{e.what}</li>)}</ul></div>
-      {full && <Fragment>
-        <div><h3 id="supp">Supplier reconciliation</h3><div class="scroll" tabindex="0" role="region" aria-labelledby="supp"><table><thead><tr><th>Supplier</th><th class="n">Expected</th><th class="n">Invoiced</th><th class="n">Difference</th></tr></thead><tbody>{suppliers.map((s) => <tr><th scope="row">{s.name}</th><td class="n">{money(s.expected)}</td><td class="n">{money(s.invoiced)}</td><td class="n">{s.diff ? money(s.diff) : 'None'}</td></tr>)}</tbody></table></div></div>
-        <div><h3>Reimbursed each month</h3><div class="cols" role="img" aria-label={months.map((m) => `${m.m} ${m.rate}%`).join(', ')}>{months.map((m) => <div><span>{m.rate}%</span><i style={`height:${m.rate}%`}></i><span>{m.m}</span></div>)}</div></div>
-      </Fragment>}
-    </div>
-  </div></div>
-  <figcaption class="small muted" style="margin-top:14px">An illustration of what we plan to build. It isn't live software, and the sites and figures are made up.</figcaption>
-</figure>
+<figure style="margin:0"><div class="statement">
+  <div class="statement-top"><h3>Deposit statement, March</h3><span class="muted">All sites</span></div>
+  <p class="paid">{money(totals.paid)}</p><p>paid in deposits, {pct(totals.rate, 0)} of it reimbursed so far</p>
+  <Bar back={totals.back} way={totals.pending} gap={totals.unexplained} label={`Of ${money(totals.paid)} paid: ${money(totals.back)} reimbursed, ${money(totals.pending)} on its way, ${money(totals.unexplained)} to investigate`} />
+  <ul class="key"><li><i class="b-back"></i><span><b>{money(totals.back)}</b> reimbursed</span></li><li><i class="b-way"></i><span><b>{money(totals.pending)}</b> on its way</span></li><li><i class="b-gap"></i><span><b>{money(totals.unexplained)}</b> to investigate</span></li></ul>
+  <div class="statement-grid"><div><h4>By site</h4><table class="sites"><thead><tr><th scope="col">Site</th><th scope="col" class="n">Paid</th><th scope="col">Position</th><th scope="col" class="n">To investigate</th></tr></thead><tbody>{sites.map((s) => <tr><th scope="row">{s.name}</th><td class="n pd">{money(s.paid)}</td><td class="pos"><Bar back={s.back} way={s.pending} gap={s.unexplained} label={`${pct(s.rate, 0)} reimbursed`} /></td><td class="n chk">{money(Math.round(s.unexplained))}</td></tr>)}</tbody></table></div>
+    <div><h4>Look at these first</h4><ul class="checks">{exceptions.map((e) => <li><b>{e.site}</b>{e.what}</li>)}</ul></div>
+    {full && <Fragment><div><h4>By supplier</h4><table><thead><tr><th scope="col">Supplier</th><th scope="col" class="n">Expected</th><th scope="col" class="n">Invoiced</th><th scope="col" class="n">Difference</th></tr></thead><tbody>{suppliers.map((s) => <tr><th scope="row">{s.name}</th><td class="n">{money(s.expected)}</td><td class="n">{money(s.invoiced)}</td><td class="n">{s.diff ? money(s.diff) : 'None'}</td></tr>)}</tbody></table></div>
+    <div><h4>Reimbursed each month</h4><div class="cols" role="img" aria-label={months.map((m) => `${m.m} ${m.rate}%`).join(', ')}>{months.map((m) => <div><span>{m.rate}%</span><i style={`height:${m.rate}%`}></i><span>{m.m}</span></div>)}</div></div></Fragment>}</div>
+</div><figcaption class="small muted" style="margin-top:14px">A product concept with invented sites and figures. It isn't live software yet.</figcaption></figure>

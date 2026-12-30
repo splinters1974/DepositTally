@@ -4,7 +4,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-SRC=glob.glob('node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')[0]
+SRC=glob.glob('node_modules/@fontsource-variable/besley/files/besley-latin-wght-normal.woff2')[0]
 def run(text,wght,size,x,y,track):
     f=instantiateVariableFont(TTFont(SRC),{'wght':wght}); gs=f.getGlyphSet(); cm=f.getBestCmap(); k=size/f['head'].unitsPerEm; out=[]
     for ch in text:
@@ -13,12 +13,12 @@ def run(text,wght,size,x,y,track):
 MARK='<g fill="none" stroke-linecap="round"><path stroke="{a}" stroke-width="4.4" d="M5 6v28M14 6v28M23 6v28M32 6v28"/><path stroke="{b}" stroke-width="5" d="M1.8 28.5 35.2 11.5"/></g>'
 def svg(w,h,body,label='DepositTally',bg=''): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" role="img" aria-label="{label}">{bg}{body}</svg>'
 def horizontal(a,b):
-    d1,x=run('Deposit',500,26,47,29,-1.0); d2,x=run('Tally',800,26,x+.4,29,-1.0)
+    d1,x=run('Deposit',460,25,47,28.5,-.8); d2,x=run('Tally',720,25,x+.6,28.5,-.8)
     return MARK.format(a=a,b=b)+f'<path fill="{a}" d="{d1}"/><path fill="{b}" d="{d2}"/>', round(x+3)
 def stacked(a,b):
-    d1,x1=run('Deposit',500,34,1,86,-1.4); d2,x2=run('Tally',800,34,1,124,-1.4)
+    d1,x1=run('Deposit',460,33,1,86,-1); d2,x2=run('Tally',720,33,1,124,-1)
     return f'<g transform="translate(1.2 -2) scale(1.2)">{MARK.format(a=a,b=b)}</g><path fill="{a}" d="{d1}"/><path fill="{b}" d="{d2}"/>', round(max(x1,x2)+3)
-W,FO,FR,EM='#F8FAF7','#102D2B','#B5E882','#176D53'
+W,FO,FR,EM='#F8FAF7','#102D2B','#DDB564','#176D53'
 os.makedirs('brand/logo',exist_ok=True); os.makedirs('brand/social',exist_ok=True)
 def save(p,s): open(p,'w').write(s+'\n')
 for name,a,b in [('on-light',FO,EM),('on-dark',W,FR),('mono-dark',FO,FO),('mono-white','#FFFFFF','#FFFFFF')]:

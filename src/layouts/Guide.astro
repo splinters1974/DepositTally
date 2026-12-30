@@ -1,7 +1,7 @@
 ---
 import Base from './Base.astro'; import Head from '../components/Head.astro'; import Sources from '../components/Sources.astro'; import Cta from '../components/Cta.astro'; import { site } from '../data/site.mjs';
-const { frontmatter: f, url } = Astro.props; const path = url.endsWith('/') ? url : url + '/';
+const { frontmatter: f, url, headings = [] } = Astro.props; const path = url.endsWith('/') ? url : url + '/';
 const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: f.title, description: f.description, datePublished: f.date, dateModified: f.date, inLanguage: 'en-GB', image: `${site.url}/og-image.png`, author: { '@type': 'Organization', name: 'DepositTally', url: site.url + '/' }, publisher: { '@type': 'Organization', name: 'DepositTally' }, mainEntityOfPage: site.url + path }];
 ---
-<Base title={f.title} description={f.description} path={path} schema={schema} type="article"><Head title={f.title} lead={f.lead} /><section class="band"><div class="wrap"><article class="article guide"><slot /><Sources ids={f.sources} /></article></div></section><Cta /></Base>
-<style is:global>.guide > :first-child { margin-top: 0; }</style>
+<Base title={f.title} description={f.description} path={path} schema={schema} type="article"><Head plain title={f.title} lead={f.lead} /><section class="band"><div class="wrap article-grid"><article class="article guide"><slot /><Sources ids={f.sources} /></article><aside aria-label="On this page"><h2>On this page</h2>{headings.filter((h) => h.depth === 2).map((h) => <a href={'#' + h.slug}>{h.text}</a>)}<p style="margin-top:28px"><a class="btn btn-line" href="/deposit-exposure-calculator/" style="display:inline-flex">Calculate your exposure</a></p></aside></div></section><Cta /></Base>
+<style is:global>.guide > :first-child { margin-top: 0; } @media (max-width: 999px) { .article-grid > aside { display: none; } }</style>

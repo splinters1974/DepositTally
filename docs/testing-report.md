@@ -1,14 +1,14 @@
-# Testing report, 29 December 2026
+# Testing report, 30 December 2026 (after the redesign)
 
 Tested locally against the built site, using the real functions and a local copy of Netlify storage.
 
 | Area | Result |
 | --- | --- |
 | Calculation, rules, server and security tests | 22 of 22 passed |
-| Browser tests | 14 of 14 passed |
+| Browser tests | 17 of 17 passed |
 | Accessibility (axe, WCAG 2.2 AA and best practice), every page at 390px and 1366px | No issues found |
 | Layout at 320, 390, 820 and 1366px, every page | No sideways scrolling or script errors |
-| Lighthouse, mobile, 5 pages | Performance, accessibility and best practices 100. SEO 66 only because staging is hidden from search. It was 100 on the 4 pages tested with that setting off |
+| Lighthouse, 5 pages, mobile and desktop | Performance 98 to 100, accessibility and best practices 100. SEO 66 to 69 because staging is hidden from search |
 
 ## Checked by hand
 

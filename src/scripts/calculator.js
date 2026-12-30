@@ -29,3 +29,6 @@ form.addEventListener('input', () => { const name = kind === 'exposure' ? 'calcu
 form.addEventListener('submit', (e) => e.preventDefault());
 form.addEventListener('reset', (e) => { e.preventDefault(); for (const n of names) form.elements[n].value = defaults[n]; show(); form.elements[names[0]].focus(); });
 show();
+/* On a phone the results sit below the form, so keep the headline figure in view while someone types. */
+const dock = document.querySelector('[data-result-dock]'); let formSeen = false, outSeen = false;
+const io = new IntersectionObserver((es) => { for (const e of es) { if (e.target === form) formSeen = e.isIntersecting; else outSeen = e.isIntersecting; } dock.classList.toggle('show', formSeen && !outSeen); }, { threshold: .15 }); io.observe(form); io.observe(document.querySelector('.out .total'));

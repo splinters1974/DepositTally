@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro';
 ---
 <Base title="Registration" description="DepositTally waiting list registration." noindex>
-  <div id="ok" hidden><Head title="You're on the list" lead="We've saved your registration. We'll email you when there's a pilot to join, or if we'd like to ask how your business buys drinks today." />
+  <div id="ok" hidden><Head photo="hotel" alt="A smiling hotel manager in a hotel lobby" pos="40% 20%" title="You're on the list" lead="We've saved your registration. We'll email you when there's a pilot to join, or if we'd like to ask how your business buys drinks today." />
   <section class="band"><div class="wrap split"><h2>Useful while you wait</h2><ul class="rows"><li><h3><a href="/drs-readiness-checker/">Check how ready you are</a></h3><p>Ten questions and a list of actions.</p></li><li><h3><a href="/deposit-reconciliation-template/">Download the Excel template</a></h3><p>Set up your reconciliation now.</p></li><li><h3><a href="/guides/finance-directors-drs-checklist/">Read the finance director's checklist</a></h3><p>What to settle before October 2027.</p></li></ul></div></section></div>
-  <div id="none"><Head title="Looking for the waiting list?" lead="There's no new registration to show here. If you've just tried to register and ended up on this page, please send the form again."><div class="actions"><a class="btn btn-main" href="/join/">Join the waiting list</a></div></Head></div>
+  <div id="none"><Head plain title="Looking for the waiting list?" lead="There's no new registration to show here. If you've just tried to register and ended up on this page, please send the form again."><div class="actions"><a class="btn btn-main" href="/join/">Join the waiting list</a></div></Head></div>
   <script>
     import { track } from '../scripts/track.js';
     let done = null; try { done = sessionStorage.getItem('dt-registered'); } catch { /* storage unavailable */ }

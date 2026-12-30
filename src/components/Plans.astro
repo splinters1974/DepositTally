@@ -1,5 +1,5 @@
 ---
 import { plans } from '../data/site.mjs';
 ---
-<table class="plans"><thead><tr><th scope="col">Plan</th><th scope="col">Sites</th><th scope="col">Best for</th><th scope="col" class="n">Per month</th></tr></thead><tbody>{plans.map((p) => <tr><th scope="row">{p.name}</th><td class="sites">{p.sites}</td><td class="fit">{p.fit}</td><td class="n price">{p.from && 'From '}£{p.price}</td></tr>)}</tbody></table>
-<p class="small muted" style="margin-top:18px">Indicative prices, before VAT. Nothing is on sale yet, we aren't taking payments, and prices and features may change.</p>
+<ul class="menu">{plans.map((p) => <li><div class="line"><h3 style="font:inherit;margin:0">{p.name}</h3><i></i><span>{p.from && 'from '}£{p.price}</span></div><p>{p.sites}. {p.fit}</p></li>)}</ul>
+<p class="small muted">Indicative monthly prices, before VAT. Nothing is on sale yet, we aren't taking payments, and prices and features may change.</p>

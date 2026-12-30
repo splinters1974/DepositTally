@@ -28,6 +28,7 @@ npm run test:e2e    # browser tests (needs Chrome; set CHROME_PATH if it isn't f
 | Forms and dashboard API | `netlify/functions`, `netlify/lib` | Netlify Functions |
 | Lead storage | Netlify Blobs, `eu-central-1` | One record per email. Separate stores for live and preview |
 | Excel template | `scripts/build_template.py` | Recalculate in LibreOffice or Excel after building |
+| Photography | `public/img`, `scripts/build_images.py` | Cropped from the owner's originals, with separate phone crops. Other companies' logos are kept out of view |
 | Logos and social images | `scripts/build_brand.py`, `scripts/render-brand.mjs`, `brand/` | Lettering is outlined |
 
 ### Security

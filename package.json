@@ -2,7 +2,7 @@
   "name": "deposittally",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "engines": {
     "node": ">=22"
   },
@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/besley": "^6.0.0",
+    "@fontsource-variable/libre-franklin": "^6.0.1",
     "@netlify/blobs": "^11.1.15",
     "astro": "^7.5.5"
   },

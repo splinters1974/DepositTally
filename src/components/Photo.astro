@@ -1,0 +1,8 @@
+---
+/* Responsive photo. Files are made by scripts/build_images.py. */
+const SIZES = { hero: [960, 1488], 'hero-tall': [638], hotel: [640, 1206], 'hotel-wide': [800, 1536], pub: [640, 1000, 1536], 'pub-tall': [640, 820], restaurant: [640, 1000, 1536], wholesale: [480, 720], leisure: [640, 1131], finance: [560, 960], counting: [640, 1000, 1536], coins: [560, 1000], desk: [640, 1200], stockroom: [560, 1040], crate: [640, 1000, 1536], meeting: [640, 1000, 1536], 'meeting-tall': [640, 1070] };
+const RATIO = { hero: 941 / 1488, 'hero-tall': 820 / 638, hotel: 1024 / 1206, 'hotel-wide': 900 / 1536, 'pub-tall': 1024 / 820, wholesale: 820 / 720, leisure: 704 / 1131, finance: 1000 / 960, coins: .87, desk: 850 / 1200, stockroom: 1024 / 1040, 'meeting-tall': 940 / 1070 };
+const { name, alt = '', sizes = '(min-width: 900px) 50vw, 100vw', eager = false, tall, pos } = Astro.props;
+const set = (n) => SIZES[n].map((w) => `/img/${n}-${w}.webp ${w}w`).join(', '); const w = SIZES[name].at(-1); const h = Math.round(w * (RATIO[name] || 2 / 3));
+---
+<picture>{tall && <source media="(max-width: 899px)" srcset={set(tall)} sizes="100vw" />}<img src={`/img/${name}-${w}.webp`} srcset={set(name)} sizes={sizes} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={pos && `object-position:${pos}`} /></picture>

@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Num from '../components/Num.astro'; import Bar from '../components/Bar.astro'; import Sources from '../components/Sources.astro';
 import { exposure, EXPOSURE_DEFAULTS as D, money, count } from '../lib/calc.mjs'; const e = exposure(D);
 ---
-<Base title="Deposit Return Scheme calculator for hospitality" description="Free calculator: estimate how much your sites will pay in 20p drinks container deposits each year, and what's at stake if some never come back.">
-  <Head title="How much will you have tied up in deposits?" lead="Put in your own numbers. The results update as you type, and nothing you enter here is stored or sent to us." />
-  <section class="band"><div class="wrap calc">
+<Base dock={false} title="Deposit Return Scheme calculator for hospitality" description="Free calculator: estimate how much your sites will pay in 20p drinks container deposits each year, and what's at stake if some never come back.">
+  <Head plain title="How much will you have tied up in deposits?" lead="Put in your own numbers. The results update as you type, and nothing you enter here is stored or sent to us." />
+  <section class="band mist"><div class="wrap calc">
     <form data-calc="exposure" novalidate aria-label="Deposit exposure calculator">
       <Num id="locations" label="Number of business locations" value={D.locations} />
       <Num id="containers" label="Eligible containers per location, per month" hint="Cans and PET bottles from 150ml to 3 litres. Leave out glass, kegs, draught and cartons." value={D.containers} />
@@ -19,6 +19,7 @@ import { exposure, EXPOSURE_DEFAULTS as D, money, count } from '../lib/calc.mjs'
       <Bar back={90} gap={10} label="90% recovered, 10% not recovered" />
       <div class="actions"><a class="btn btn-main" href="/join/">Join the waiting list</a><a class="btn btn-line" data-roi href="/roi-calculator/">Check the return</a></div></div></div>
   </div></section>
-  <section class="band mist"><div class="wrap split"><h2>How it's worked out</h2><div><ul><li>Deposits paid in a year = locations × containers per month × 12 × deposit</li><li>Deposits you bear = deposits paid × your share</li><li>Potential unrecovered = deposits you bear × the share you assume won't come back</li></ul><h3>What it leaves out</h3><p>This is an illustration, not a forecast. It assumes every month is the same, so it won't show seasonal peaks. It ignores the first months after launch, when some stock will carry no deposit. It doesn't include staff time, storage or the cash-flow cost of waiting to be repaid.</p><Sources ids={['hospitality', 'transition']} /></div></div></section>
+  <section class="band"><div class="wrap split"><h2>How it's worked out</h2><div><ul><li>Deposits paid in a year = locations × containers per month × 12 × deposit</li><li>Deposits you bear = deposits paid × your share</li><li>Potential unrecovered = deposits you bear × the share you assume won't come back</li></ul><h3>What it leaves out</h3><p>This is an illustration, not a forecast. It assumes every month is the same, so it won't show seasonal peaks. It ignores the first months after launch, when some stock will carry no deposit. It doesn't include staff time, storage or the cash-flow cost of waiting to be repaid.</p><Sources ids={['hospitality', 'transition']} /></div></div></section>
+  <div class="dock" data-result-dock aria-hidden="true"><span>Potential unrecovered,<br />per year</span><b data-out="annualUnrecovered">{money(e.annualUnrecovered)}</b></div>
   <script>import '../scripts/calculator.js';</script>
 </Base>

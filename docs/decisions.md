@@ -11,5 +11,6 @@
 | No probability applied to the revenue figure | There's no evidence for one. The dashboard shows list price for "yes", with "possibly" shown separately |
 | Campaign tags travel in links, not in cookies | Nothing is stored on the visitor's device, so no consent is needed |
 | Netlify Blobs, not a paid database | No extra cost, and enough for hundreds of leads. Move to a database if Phase 2 goes ahead |
-| No hospitality photography yet | We have no licensed images. AI images of venues would look false to this audience |
+| Photography cropped to hide drinks brands | Several originals show Coca-Cola, Pepsi, Evian, Heineken and other logos. Using them could suggest an endorsement |
+| The images appear to be AI-generated | Don't describe the people as customers or staff. Swap in real pilot customers when there are some |
 | Wales is included at 20p for cans and PET | The brief named only three nations. Current official guidance covers all four |

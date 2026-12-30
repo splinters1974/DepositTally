@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { operator, operatorConfirmed, site } from '../data/site.mjs';
 ---
-<Base title="Terms of use" description="The terms for using the DepositTally website, calculators, template and guides.">
-  <Head title="Terms of use" lead="The short version: use the tools freely, check the results, and don't rely on us for legal or tax advice." />
+<Base dock={false} title="Terms of use" description="The terms for using the DepositTally website, calculators, template and guides.">
+  <Head plain title="Terms of use" lead="The short version: use the tools freely, check the results, and don't rely on us for legal or tax advice." />
   <section class="band"><div class="wrap"><div class="article">{!operatorConfirmed && <div class="callout"><p><b>Draft for review.</b> The legal operator needs to be confirmed, and these terms checked, before launch.</p></div>}
     <h2 style="margin-top:0">Who runs this site</h2><p>{operatorConfirmed ? `DepositTally is operated by ${operator.legalName}, ${operator.address}.` : "The operator's name and address will appear here before launch."} We are independent of the official scheme operator, the UK government and the devolved governments.</p>
     <h2>The product isn't on sale</h2><p>DepositTally is in development. Dashboards shown here are concepts with invented figures. Prices and features are indicative and may change. Joining the waiting list isn't an order, and it doesn't commit you or us to anything.</p>
